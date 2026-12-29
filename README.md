@@ -1,5 +1,7 @@
 # TASKGUARD
 
+[![TASKGUARD specification checks](https://github.com/bib19072011-dev/taskguard-skill/actions/workflows/taskguard-spec-checks.yml/badge.svg)](https://github.com/bib19072011-dev/taskguard-skill/actions/workflows/taskguard-spec-checks.yml)
+
 **Verify the work, not just the completion claim.**
 
 TASKGUARD is an agent skill for checking whether delivered work actually satisfies the user's original request. It helps an AI coding agent inspect the result requirement by requirement, identify incomplete or superficial implementations, detect regressions and integration issues, and complete missing work without expanding the requested scope.
@@ -13,7 +15,12 @@ TASKGUARD is an agent skill for checking whether delivered work actually satisfi
 - Inspects actual files, behavior, dependencies, and affected paths.
 - Detects regressions, broken integrations, hidden defects, and silent omissions.
 - Checks relevant normal, boundary, invalid, loading, and failure cases.
-- Flags placeholder UI, mock-only behavior, hardcoded results, and fake success states.
+- Flags placeholder UI, mock-only behavior, hardcoded results, decorative controls, and fake success states.
+- Audits visible controls end to end, including event handlers, state changes, API calls, persistence, navigation, and feedback.
+- Checks requested notification channels and alert triggers rather than accepting a decorative toggle or permission prompt.
+- Reviews actual rendered screens for design craft, visual hierarchy, consistency, and responsive behavior when browser evidence is available.
+- Treats 'not AI-looking' as a design-quality brief, not as an attempt to detect whether a human or AI authored the UI.
+- Gives an evidence-based readiness decision and clearly labels runtime or visual checks that could not be verified.
 - Reviews relevant code quality, performance, basic security, and compatibility risks.
 - Calculates a conservative completion percentage from completed atomic requirements.
 - Reports evidence, separates confirmed defects from unverified risks, and prioritizes findings.
@@ -24,8 +31,8 @@ TASKGUARD is an agent skill for checking whether delivered work actually satisfi
 TASKGUARD is distributed as an agent skill, not as a standalone application or command-line test runner.
 
 1. Download or clone this repository.
-2. Copy the `taskguard` skill folder into the skills directory supported by your AI coding agent.
-3. Confirm that the agent can read `taskguard/SKILL.md`.
+2. For a tool that imports one skill file, use the root-level `SKILL.md`. For a tool that installs skill folders, use the `taskguard/` folder containing `SKILL.md`.
+3. Confirm that the agent can read the skill instructions.
 4. Ask the agent to use the `taskguard` skill when reviewing or completing a task.
 
 Skill-directory conventions differ between tools and versions. Follow the documentation for your agent if it uses a different skills location.
@@ -44,6 +51,12 @@ then repeat the checks. Do not add features I did not request.
 ```
 
 For reliable verification, keep the original request available in the conversation or provide it to the agent. If the original request is missing, TASKGUARD instructs the agent not to reconstruct it by guessing.
+
+## Interface and design verification
+
+When the task includes a user interface, TASKGUARD inventories visible controls and traces each action to its real result. It checks notification behavior according to the requested channel and trigger. When design quality is part of the brief, it evaluates rendered screenshots at the requested sizes rather than judging source code alone. If no browser or rendered evidence is available, it marks those checks as **Unable to verify**.
+
+The phrase 'not AI-looking' is interpreted as a request for a distinctive, carefully executed design—not as a claim that software can reliably identify whether a design was authored by a human or AI.
 
 ## Reporting standard
 
@@ -64,9 +77,18 @@ TASKGUARD is an instruction-based skill. It guides an AI agent's review and repa
 
 ```text
 taskguard-skill/
-└── taskguard/
-    └── SKILL.md
+├── SKILL.md                 # Single-file skill import
+├── taskguard/
+│   └── SKILL.md             # Skill-folder import
+├── tests/
+│   ├── TEST_CASES.md
+│   ├── SELF_REVIEW.md
+│   └── test_spec_integrity.py
+└── .github/workflows/
+    └── taskguard-spec-checks.yml
 ```
+
+The root and nested SKILL.md files are kept identical and checked by the test suite.
 
 ## Contributing
 
