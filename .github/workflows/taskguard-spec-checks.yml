@@ -1,0 +1,21 @@
+name: TASKGUARD specification checks
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  specification-checks:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run specification integrity tests
+        run: python -m unittest discover -s tests -p "test_*.py" -v
