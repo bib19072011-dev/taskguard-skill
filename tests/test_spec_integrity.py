@@ -186,8 +186,8 @@ class TaskguardSpecificationTests(unittest.TestCase):
         self.assertIn("environment, and concise evidence", self.skill)
         self.assertIn("unique finding ID", self.skill)
 
-    def test_manual_review_table_lists_all_thirteen_scenarios(self):
-        for number in range(1, 14):
+    def test_manual_review_table_lists_all_sixteen_scenarios(self):
+        for number in range(1, 17):
             self.assertIn(f"| {number} |", self.review)
         self.assertIn("thirteen controlled scenarios", self.review)
 
@@ -242,6 +242,59 @@ class TaskguardSpecificationTests(unittest.TestCase):
             "## Case 16 — Simple task is over-engineered",
         ):
             self.assertIn(heading, self.cases)
+
+
+    def test_execution_protocol_description_is_triggered_for_build_and_fix_tasks(self):
+        metadata = self.skill.split("---", 2)[1]
+        self.assertIn("during coding tasks", metadata)
+        self.assertIn("execute the user's request accurately", metadata)
+
+    def test_execution_protocol_is_proportional_and_implementation_focused(self):
+        for phrase in (
+            "Use this protocol when the user asks TASKGUARD to build, implement, modify, fix, or complete software",
+            "Focused:",
+            "Structured:",
+            "Guarded:",
+            "Do not turn a small task into a large planning exercise",
+            "do not stop after producing a plan or suggestions",
+            "Plan the smallest complete implementation",
+        ):
+            self.assertIn(phrase, self.skill)
+
+    def test_execution_protocol_preserves_project_conventions_and_existing_work(self):
+        for phrase in (
+            "Understand the project before changing it",
+            "Check the working tree, current diff",
+            "Follow the project's existing code style",
+            "Preserve working behavior, data formats, public interfaces",
+            "The original user request is the source of truth",
+        ):
+            self.assertIn(phrase, self.skill)
+
+    def test_execution_protocol_diagnoses_failures_and_reviews_the_final_diff(self):
+        for phrase in (
+            "diagnose the cause before changing inputs or retrying",
+            "do not hide failures, weaken assertions, or delete relevant tests",
+            "Review the complete diff",
+            "Deliver the actual result",
+        ):
+            self.assertIn(phrase, self.skill)
+
+    def test_execution_scenarios_and_manual_review_cover_cases_14_to_16(self):
+        for heading in (
+            "## Case 14 — Implementation request receives only a plan",
+            "## Case 15 — Failed check is hidden instead of diagnosed",
+            "## Case 16 — Simple task is over-engineered",
+        ):
+            self.assertIn(heading, self.cases)
+            self.assertIn(heading.replace("## ", "### "), self.review)
+
+    def test_readme_explains_execution_from_the_start_of_a_task(self):
+        readme_path = ROOT / "README.md"
+        readme = readme_path.read_text(encoding="utf-8")
+        self.assertIn("Execution quality", readme)
+        self.assertIn("Use TASKGUARD from the beginning", readme)
+        self.assertIn("small tasks stay focused", readme.lower())
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
