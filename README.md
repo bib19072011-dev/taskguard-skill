@@ -4,9 +4,11 @@
 
 **Verify the work, not just the completion claim.**
 
+TASKGUARD is a scope-first implementation verifier: it protects the user's request, tests what was actually built, repairs authorized gaps, and refuses to turn guesses into proof.
+
 TASKGUARD is an agent skill for checking whether delivered work actually satisfies the user's original request. It helps an AI coding agent inspect the result requirement by requirement, identify incomplete or superficial implementations, detect regressions and integration issues, and complete missing work without expanding the requested scope.
 
-> The original user request is the source of truth. TASKGUARD does not authorize unrelated features, redesigns, or refactoring.
+> The original user request is the source of truth. TASKGUARD is not a feature generator or a general redesign mandate: it does not authorize unrelated features, redesigns, or refactoring.
 
 ## What it checks
 
@@ -21,6 +23,8 @@ TASKGUARD is an agent skill for checking whether delivered work actually satisfi
 - Reviews actual rendered screens for design craft, visual hierarchy, consistency, and responsive behavior when browser evidence is available.
 - Treats 'not AI-looking' as a design-quality brief, not as an attempt to detect whether a human or AI authored the UI.
 - Gives an evidence-based readiness decision and clearly labels runtime or visual checks that could not be verified.
+- Calibrates evidence from source presence through static tracing, executed tests, observed runtime behavior, and live external verification.
+- Reports reproducible root-cause findings, separates confirmed defects from unverified risks, and keeps optional recommendations out of the repair scope.
 - Reviews relevant code quality, performance, basic security, and compatibility risks.
 - Calculates a conservative completion percentage from completed atomic requirements.
 - Reports evidence, separates confirmed defects from unverified risks, and prioritizes findings.
@@ -57,6 +61,10 @@ For reliable verification, keep the original request available in the conversati
 When the task includes a user interface, TASKGUARD inventories visible controls and traces each action to its real result. It checks notification behavior according to the requested channel and trigger. When design quality is part of the brief, it evaluates rendered screenshots at the requested sizes rather than judging source code alone. If no browser or rendered evidence is available, it marks those checks as **Unable to verify**.
 
 The phrase 'not AI-looking' is interpreted as a request for a distinctive, carefully executed design—not as a claim that software can reliably identify whether a design was authored by a human or AI.
+
+## Evidence and scope discipline
+
+TASKGUARD distinguishes source presence, static inspection, executed automated checks, observed runtime behavior, and live external verification. Evidence is recorded at the requirement level, so a passing unit test or screenshot is never used to prove an unrelated behavior. Confirmed findings include reproducible evidence where possible. Optional recommendations stay separate from required repairs and do not affect completion percentages.
 
 ## Reporting standard
 
@@ -100,6 +108,6 @@ Suggestions, reproducible issues, and improvements to the skill instructions are
 
 TASKGUARD مهارة لوكلاء الذكاء الاصطناعي تساعد على مقارنة النتيجة المنفذة بطلب المستخدم الأصلي، وفحص المتطلبات واحدًا واحدًا، واكتشاف النواقص والتنفيذ الشكلي والتراجعات ومشكلات الترابط. ويمكنها توجيه الوكيل لإكمال النواقص ضمن النطاق الأصلي ثم إعادة التحقق.
 
-المهارة لا تضيف متطلبات أو ميزات لم يطلبها المستخدم، ولا تعمل كبرنامج اختبارات مستقل. وتعتمد قدرتها على الفحص على الملفات والأدوات والصلاحيات المتاحة للوكيل.
+هوية المهارة هي حماية طلب المستخدم والتحقق من التنفيذ الفعلي وإصلاح النواقص المصرّح بها دون توسيع النطاق. تميّز بين وجود الكود وفحصه وتشغيل الاختبارات وتجربة التطبيق فعلياً والتحقق من الخدمات الحية. لا تضيف متطلبات أو ميزات لم يطلبها المستخدم، ولا تعمل كبرنامج اختبارات مستقل. وتعتمد قدرتها على الفحص على الملفات والأدوات والصلاحيات المتاحة للوكيل.
 
 [Open the skill file](taskguard/SKILL.md) · [Report an issue](https://github.com/bib19072011-dev/taskguard-skill/issues)
