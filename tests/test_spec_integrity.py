@@ -275,7 +275,7 @@ class TaskguardSpecificationTests(unittest.TestCase):
         for phrase in (
             "diagnose the cause before changing inputs or retrying",
             "do not hide failures, weaken assertions, or delete relevant tests",
-            "Review the complete diff",
+            "Inspect the complete diff",
             "Deliver the actual result",
         ):
             self.assertIn(phrase, self.skill)
