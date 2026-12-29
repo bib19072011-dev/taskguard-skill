@@ -72,7 +72,7 @@ class TaskguardSpecificationTests(unittest.TestCase):
         self.assertIn("Repeat verification after every repair cycle", self.skill)
         self.assertIn("Rerun the same relevant tests", self.skill)
 
-    def test_eight_scenario_cases_are_documented(self):
+    def test_original_eight_baseline_scenarios_remain_documented(self):
         for number, title in enumerate(
             (
                 "Missing requested functionality",
@@ -145,6 +145,36 @@ class TaskguardSpecificationTests(unittest.TestCase):
             "## Case 9 — Dead controls and notification behavior",
             "## Case 10 — Professional design brief implemented as a generic template",
             "## Case 11 — Source-only confidence mistaken for runtime proof",
+        ):
+            self.assertIn(heading, self.cases)
+
+
+    def test_evidence_levels_are_not_confused(self):
+        for phrase in (
+            "E0 — Assertion only",
+            "E1 — Source presence",
+            "E2 — Static trace",
+            "E3 — Executed automated check",
+            "E4 — Observed runtime behavior",
+            "E5 — External/live verification",
+            "A screenshot may support a visual finding but does not prove that a button works",
+            "Never lower an acceptance criterion",
+        ):
+            self.assertIn(phrase, self.skill)
+
+    def test_findings_distinguish_root_causes_from_optional_recommendations(self):
+        for phrase in (
+            "Group several symptoms under one root-cause finding",
+            "Separate **required repairs** from **optional recommendations**",
+            "Optional improvements are not defects",
+            "Do not invent a single numeric",
+        ):
+            self.assertIn(phrase, self.skill)
+
+    def test_new_evidence_and_scope_control_scenarios_are_documented(self):
+        for heading in (
+            "## Case 12 — Evidence level does not support the completion claim",
+            "## Case 13 — Optional improvements become unauthorized scope creep",
         ):
             self.assertIn(heading, self.cases)
 
