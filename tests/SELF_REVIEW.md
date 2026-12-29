@@ -2,7 +2,7 @@
 
 ## Review type and limits
 
-**Review type:** Manual specification walkthrough by ChatGPT against the current `taskguard/SKILL.md` and the eight controlled scenarios in `tests/TEST_CASES.md`.
+**Review type:** Manual specification walkthrough by ChatGPT against the current `taskguard/SKILL.md` and the thirteen controlled scenarios in `tests/TEST_CASES.md`.
 
 **This is not an independent coding-agent run.** No Codex or other external coding-agent execution endpoint was available in the connected tools for this review. The results below show that the written skill contains instructions for the expected decisions; they do not prove that another agent will follow them correctly.
 
@@ -113,4 +113,4 @@
 
 ## Overall conclusion
 
-The written specification now covers eleven controlled scenarios, including dead controls, alert delivery, generic-template design mismatches, and the difference between source-level checks and real runtime evidence. This remains a manual specification coverage review—not eleven successful coding-agent runs. The automated integrity workflow checks the consistency and presence of these rules; independent agent execution is still a separate validation level.
+The written specification now covers thirteen controlled scenarios, including dead controls, alert delivery, design craft, evidence calibration, and protection against scope creep. The evidence ladder and finding rules strengthen how the agent distinguishes source inspection, executed tests, runtime behavior, visual inspection, and live integrations. This remains a manual specification coverage review—not thirteen successful coding-agent runs. The automated integrity workflow checks the consistency and presence of these rules; independent agent execution is still a separate validation level.
