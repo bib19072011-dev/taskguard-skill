@@ -6,6 +6,7 @@ import unittest
 ROOT = Path(__file__).resolve().parents[1]
 SKILL_PATH = ROOT / "taskguard" / "SKILL.md"
 CASES_PATH = ROOT / "tests" / "TEST_CASES.md"
+ROOT_SKILL_PATH = ROOT / "SKILL.md"
 
 
 class TaskguardSpecificationTests(unittest.TestCase):
@@ -13,6 +14,7 @@ class TaskguardSpecificationTests(unittest.TestCase):
     def setUpClass(cls):
         cls.skill = SKILL_PATH.read_text(encoding="utf-8")
         cls.cases = CASES_PATH.read_text(encoding="utf-8")
+        cls.root_skill = ROOT_SKILL_PATH.read_text(encoding="utf-8")
 
     def test_skill_metadata_is_present(self):
         self.assertRegex(self.skill, r"(?s)^---\s*\nname:\s*taskguard\s*\ndescription:\s*.+?\n---")
@@ -93,6 +95,58 @@ class TaskguardSpecificationTests(unittest.TestCase):
         )
         self.assertIn("**Final case result:** Pass / Fail / Unable to assess", self.cases)
 
+
+
+    def test_root_and_nested_skill_entrypoints_are_identical(self):
+        self.assertEqual(self.root_skill, self.skill)
+
+    def test_interaction_audit_requires_end_to_end_behavior_evidence(self):
+        for phrase in (
+            "interaction inventory",
+            "Trace each action end to end",
+            "unconditional success toast",
+            "mark the unobserved behavior **Unable to verify**",
+        ):
+            self.assertIn(phrase, self.skill)
+
+    def test_notification_audit_checks_the_requested_channel_and_trigger(self):
+        for phrase in (
+            "Notification and alert audit",
+            "notification channel",
+            "Check both trigger and non-trigger conditions",
+            "Do not silently substitute one channel for another",
+        ):
+            self.assertIn(phrase, self.skill)
+
+    def test_visual_review_uses_rendered_evidence_not_source_claims(self):
+        for phrase in (
+            "Review the **rendered interface**",
+            "screenshots",
+            "visual quality as **Unable to verify**",
+            "Do not apply simplistic design bans",
+        ):
+            self.assertIn(phrase, self.skill)
+
+    def test_not_ai_looking_is_interpreted_as_design_craft_not_authorship_detection(self):
+        self.assertIn("Do **not** claim to detect whether a human or AI created it", self.skill)
+        self.assertIn("generic or template-like", self.skill)
+
+    def test_readiness_cannot_hide_unverified_mandatory_requirements(self):
+        for phrase in (
+            "Verified ready",
+            "Ready with stated limitations",
+            "Not ready",
+            "never silently upgraded to Completed",
+        ):
+            self.assertIn(phrase, self.skill)
+
+    def test_new_ui_scenarios_are_included_in_the_test_suite(self):
+        for heading in (
+            "## Case 9 — Dead controls and notification behavior",
+            "## Case 10 — Professional design brief implemented as a generic template",
+            "## Case 11 — Source-only confidence mistaken for runtime proof",
+        ):
+            self.assertIn(heading, self.cases)
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
