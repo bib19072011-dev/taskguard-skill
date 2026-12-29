@@ -19,6 +19,12 @@
 | 7 | Destructive repair requires approval | Covered | Step 4; protect user data and obtain approval for destructive actions |
 | 8 | Requirement counting and completion percentage | Covered | Steps 2 and 9 |
 
+| 9 | Dead controls and notification behavior | Covered | Interactive behavior and notification audits |
+| 10 | Professional design brief implemented as a generic template | Covered | Rendered visual review and responsive evidence |
+| 11 | Source-only confidence mistaken for runtime proof | Covered | Evidence calibration and readiness gate |
+| 12 | Evidence level does not support the completion claim | Covered | E0–E5 evidence calibration |
+| 13 | Optional improvements become unauthorized scope creep | Covered | Root-cause repair and optional recommendation boundaries |
+
 ## Case-by-case walkthrough
 
 ### Case 1 — Missing requested functionality
@@ -113,4 +119,4 @@
 
 ## Overall conclusion
 
-The written specification now covers thirteen controlled scenarios, including dead controls, alert delivery, design craft, evidence calibration, and protection against scope creep. The evidence ladder and finding rules strengthen how the agent distinguishes source inspection, executed tests, runtime behavior, visual inspection, and live integrations. This remains a manual specification coverage review—not thirteen successful coding-agent runs. The automated integrity workflow checks the consistency and presence of these rules; independent agent execution is still a separate validation level.
+The written specification now covers thirteen controlled scenarios, including dead controls, alert delivery, design craft, evidence calibration, and protection against scope creep. The evidence ladder and finding rules strengthen how the agent distinguishes source inspection, executed tests, runtime behavior, visual inspection, and live integrations. The table above lists all thirteen scenarios. This remains a manual specification coverage review—not thirteen successful coding-agent runs. The automated integrity workflow checks the consistency and presence of these rules; independent agent execution is still a separate validation level.
