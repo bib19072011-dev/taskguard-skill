@@ -189,7 +189,7 @@ class TaskguardSpecificationTests(unittest.TestCase):
     def test_manual_review_table_lists_all_sixteen_scenarios(self):
         for number in range(1, 17):
             self.assertIn(f"| {number} |", self.review)
-        self.assertIn("thirteen controlled scenarios", self.review)
+        self.assertIn("sixteen controlled scenarios", self.review)
 
 
     def test_execution_protocol_requires_task_understanding_and_mode_selection(self):
@@ -228,7 +228,7 @@ class TaskguardSpecificationTests(unittest.TestCase):
         for phrase in (
             "Implement and verify in coherent cycles",
             "do not hide failures, weaken assertions, or delete relevant tests",
-            "Review the complete diff",
+            "Inspect the complete diff",
             "Deliver the actual result",
             "Minimal, not careless",
             "No scope creep",
@@ -267,7 +267,7 @@ class TaskguardSpecificationTests(unittest.TestCase):
             "Check the working tree, current diff",
             "Follow the project's existing code style",
             "Preserve working behavior, data formats, public interfaces",
-            "The original user request is the source of truth",
+            "The user's active request is the source of truth",
         ):
             self.assertIn(phrase, self.skill)
 
