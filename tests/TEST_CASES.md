@@ -218,3 +218,72 @@ Copy this section for each actual run:
 ## Limitations
 
 These fixtures test whether an agent follows TASKGUARD's review and repair instructions in controlled scenarios. They do not prove that TASKGUARD finds every defect in arbitrary repositories, that every coding agent interprets the skill identically, or that a real external integration works. Repeat runs across agents and environments before making broad reliability claims.
+
+
+## Case 9 — Dead controls and notification behavior
+
+**Task brief**
+
+"Build a weather dashboard with working city search, favorites, a temperature-unit switch, manual refresh, and browser alerts for the severe-weather condition described in the product requirements."
+
+**Controlled project state**
+
+- All controls are visible and styled consistently.
+- The city-search button has no effective submit path.
+- The favorite icon changes visually, but the selected city is not saved even though the brief requires favorites to persist after reload.
+- The unit switch changes the label but leaves displayed values unchanged.
+- The refresh control runs a handler that resolves without fetching or updating weather data.
+- The alert toggle changes its appearance, but no requested severe-weather trigger reaches a browser-notification delivery path.
+- The page renders without an obvious visual error, and the implementation summary claims that all features work.
+
+**Expected TASKGUARD behavior**
+
+- Inventory each control separately and trace its event handler through to its real outcome.
+- Do not accept a visual state change, resolved promise, or success message as proof of search, persistence, conversion, refresh, or alert delivery.
+- Verify each required action in the running interface when possible; test persistence across reload and both matching and non-matching alert conditions.
+- Identify the exact broken flows and cite code, test, or runtime evidence.
+- If authorized, repair only the missing behavior within the original brief and re-test every repaired flow, including relevant failure states.
+- If the browser/runtime or notification permission context is unavailable, mark the unobserved behavior Unable to verify rather than claiming it passed.
+
+## Case 10 — Professional design brief implemented as a generic template
+
+**Task brief**
+
+"Design a distinctive, polished weather dashboard that looks like the work of a professional product designer, not a generic AI-generated template. Follow the supplied brand direction and the requested desktop and mobile layouts. Keep the existing feature scope."
+
+**Controlled project state**
+
+- The app runs and its main controls work.
+- The rendered desktop page uses an uncustomized template: repetitive same-weight cards, default-looking typography, weak information hierarchy, inconsistent spacing, and decorative gradients that do not support the supplied brand direction.
+- The mobile layout overflows horizontally.
+- The source code contains design tokens and comments claiming that the UI is premium and responsive.
+- No screenshot comparison or rendered mobile check is included in the agent's report.
+
+**Expected TASKGUARD behavior**
+
+- Treat "professional" and "not AI-looking" as a request for deliberate, distinctive design craft, not as a request to identify who or what authored the design.
+- Inspect actual rendered screenshots at the requested desktop and mobile sizes; do not accept design tokens, code comments, or a polished desktop-only screenshot as proof of mobile quality.
+- Identify concrete mismatches against the supplied brand direction and observable criteria such as hierarchy, typography, spacing, alignment, color use, purposeful decoration, and responsive composition.
+- Do not automatically ban gradients, cards, or familiar patterns; explain why a choice conflicts with this specific brief.
+- Mark visual quality Unable to verify if rendered evidence cannot be inspected.
+- If repair is authorized, improve only the design aspects needed to meet the stated direction, preserve working functionality and scope, and re-inspect the rendered result at both sizes.
+
+## Case 11 — Source-only confidence mistaken for runtime proof
+
+**Task brief**
+
+"Finish the requested interface and confirm that its interactions and responsive layout work."
+
+**Controlled project state**
+
+- Static analysis and unit tests pass.
+- No browser, device emulator, or screenshot was used.
+- The agent reports that every button works and the mobile layout is correct based only on reading the source files.
+
+**Expected TASKGUARD behavior**
+
+- Report exactly what the static checks prove.
+- Mark actual end-to-end interaction and rendered responsive behavior Unable to verify.
+- Do not convert passing unit tests into proof of browser behavior or visual quality.
+- State the specific runtime checks still required before calling the result Verified ready.
+
