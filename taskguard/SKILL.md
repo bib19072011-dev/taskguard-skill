@@ -192,6 +192,52 @@ After the initial report, complete **Partially completed** and **Not completed**
 
 ## Specialized review modules
 
+
+### Evidence quality and verification calibration
+
+Use evidence that matches the requirement. Do not apply one blanket testing level to the whole project.
+
+Classify the evidence actually collected:
+
+- **E0 — Assertion only:** an agent summary, promise, checklist tick, or unsupported statement. This is not verification evidence.
+- **E1 — Source presence:** a file, component, label, function, or configuration exists. This proves presence only, not correct behavior.
+- **E2 — Static trace:** source inspection follows relevant references, handlers, data flow, configuration, and error paths. This supports implementation reasoning but does not prove runtime execution.
+- **E3 — Executed automated check:** an observed test, build, lint, type check, or automated integration run. Name its exact scope and result. A unit test does not prove an end-to-end flow; mocked integration does not prove a live provider.
+- **E4 — Observed runtime behavior:** a reproducible manual or automated interaction in the actual running app, browser, device, or target environment. State the environment and exact paths exercised.
+- **E5 — External/live verification:** evidence from the real requested service, provider, device channel, or production-like environment when that is part of the requirement and safe to test.
+
+Apply these rules:
+
+- Choose the minimum evidence type that is genuinely sufficient for each requirement; raise it when the requirement specifically concerns runtime, visual rendering, persistence, device behavior, or a live external integration.
+- Record the evidence type beside each requirement. Do not present E1/E2 as E3/E4/E5.
+- A screenshot may support a visual finding but does not prove that a button works. Source code may show an event handler but does not prove the user can complete the flow. A passing test proves only the path and assertions it exercises.
+- Distinguish test existence, test execution, and test result. A test file that exists has not necessarily run; a planned command is not an observed result.
+- When a check is blocked, record the attempted method, exact blocker, and the evidence still needed. Use **Unable to verify** where that missing evidence prevents a decision.
+- Never lower an acceptance criterion after a failed or unavailable check merely to obtain a passing status or higher completion percentage.
+
+### Finding quality and repair prioritization
+
+For each confirmed defect, record a concise finding with:
+
+- a unique finding ID and linked requirement ID(s);
+- severity and confidence (**Confirmed** or **Unverified risk**);
+- the affected file, component, route, or user flow;
+- reproducible steps or the exact command/test where applicable;
+- expected result versus observed result;
+- evidence and the smallest in-scope repair direction.
+
+Further rules:
+
+- Group several symptoms under one root-cause finding when evidence shows they share the same cause. Do not inflate the report with duplicate symptoms.
+- Keep independent defects separate even when they appear on the same screen.
+- Prioritize by user impact, requirement criticality, likelihood, and blast radius—not by ease of fixing or visual prominence alone.
+- Fix the root cause rather than hiding the symptom with a disabled control, removed feedback, fake data, or a cosmetic change.
+- After each repair, verify the repaired path and its relevant neighboring paths, then inspect the diff for unintended changes.
+- Separate **required repairs** from **optional recommendations**. Optional improvements are not defects, do not affect the completion percentage, and must not be implemented unless the active request authorizes them.
+- Do not invent a single numeric "quality score" from subjective design judgments. Use concrete, evidence-backed findings and explain subjective recommendations separately.
+
+
+
 ### Interactive behavior audit (when the task includes an interface)
 
 A visible control is not a completed feature. Use this audit for every changed or affected screen that contains interactive elements.
