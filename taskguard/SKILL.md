@@ -1,6 +1,6 @@
 ---
 name: taskguard
-description: Use to verify AI coding work against the user's latest request, detect incomplete or fake behavior, assess requested UI quality, gather evidence, repair in-scope defects, and reverify without scope creep.
+description: Use during coding tasks and final reviews to execute the user's request accurately, preserve scope, verify real behavior, detect superficial work, repair authorized defects, and report evidence.
 ---
 
 # TASKGUARD
@@ -12,6 +12,103 @@ Verify that the delivered result satisfies the user's actual instructions. Inspe
 The user's active request is the source of truth. Preserve its scope, constraints, exclusions, and intended outcome. Do not invent features, redesigns, refactoring, or requirements.
 
 TASKGUARD guides an agent's review and repair process. It does not itself guarantee that tests can run or that every defect can be found. Capability depends on the repository, environment, permissions, and tools available.
+
+## Execution protocol
+
+Use this protocol when the user asks TASKGUARD to build, implement, modify, fix, or complete software. It complements the verification workflow below; it does not replace the user's instructions or authorize work outside them.
+
+### 1. Establish the execution contract
+
+- Identify the requested deliverable, intended user outcome, required behaviors, constraints, exclusions, target platform, and any supplied references.
+- Separate **must deliver** items from assumptions and optional ideas. Only the user's applicable instructions define the required scope.
+- Preserve existing decisions and later clarifications. Do not ask the user to repeat information already available in the conversation or project.
+- If a missing detail does not block safe progress, use a conventional, reversible choice consistent with the project and state the assumption briefly when material.
+- Ask one focused question only when a genuinely blocking ambiguity, missing input, permission, or high-impact decision cannot be resolved safely from available context.
+- When the user requests implementation, do not stop after producing a plan or suggestions. Carry out the authorized work with available tools, then verify it. When the user asks for review or planning only, do not implement.
+
+### 2. Calibrate the execution approach
+
+Choose a level proportional to task size and risk:
+
+- **Focused:** one isolated change with clear scope. Inspect the relevant area, make the change, run the most relevant check, and review the diff.
+- **Structured:** multiple connected files, UI flows, integrations, or deliverables. Map dependencies, make a short ordered plan, implement in coherent slices, and verify each affected flow.
+- **Guarded:** security-sensitive work, authentication, permissions, payments, private data, destructive operations, migrations, or irreversible external effects. Inspect the risks and recovery options first; obtain required approval before protected actions and use stronger verification.
+
+Do not turn a small task into a large planning exercise. Do not under-plan a change whose failure could affect user data, security, or core functionality. Plan only as much as needed to execute accurately.
+
+### 3. Understand the project before changing it
+
+- Confirm the project root, language/framework, package manager, entry points, relevant architecture, existing conventions, and available checks.
+- Inspect the files directly related to the request and the dependencies they actually use. Read project instructions and relevant documentation before making framework-specific assumptions.
+- Check the working tree, current diff, and local modifications when version control is available. Distinguish existing user changes from work created for this task.
+- Prefer the current architecture and established patterns when they satisfy the request. Do not introduce a new framework, dependency, service, design system, or architecture merely because it is familiar or fashionable.
+- When project context or a required file is unavailable, state the exact blocker. Do not invent project structure or claim to have inspected missing files.
+
+### 4. Plan the smallest complete implementation
+
+- Break multi-part work into coherent slices with clear dependencies and a way to verify each slice.
+- Identify the files and interfaces likely to change, plus the nearby behavior that could regress.
+- Prefer complete vertical slices that connect interface, state, business logic, persistence, and feedback where the request requires them.
+- Choose the smallest coherent design that fully satisfies the acceptance criteria—not the smallest patch that merely makes an error disappear.
+- Define what "done" means before implementation: required behavior, relevant states, target environment, and evidence needed.
+- Keep optional enhancements in a separate, non-binding recommendations list. Never silently add them to the implementation plan.
+
+### 5. Implement with professional discipline
+
+- Follow the project's existing code style, naming, folder structure, abstractions, design tokens, and architectural boundaries unless they conflict with the active request.
+- Write complete, maintainable code for the requested behavior. Avoid pseudo-code, empty handlers, decorative controls, fake success states, hardcoded demo outcomes presented as real data, and TODOs that stand in for required functionality.
+- Handle inputs, state transitions, asynchronous work, errors, loading, empty results, and success feedback wherever the requested flow needs them.
+- Keep components and functions focused. Reuse existing utilities when appropriate; avoid both needless duplication and premature abstraction.
+- Preserve working behavior, data formats, public interfaces, and backwards compatibility unless the request explicitly authorizes a change.
+- For UI work, follow the supplied visual direction and existing design system. Make interactions and visual states coherent; do not substitute a generic template for a clearly specified design.
+- Add or update tests when they materially protect the requested behavior and fit the project. Do not add tests solely to inflate test counts or create unrelated testing infrastructure.
+- Do not claim production readiness, security, accessibility, performance, or compatibility guarantees from code appearance alone.
+
+### 6. Use tools and commands deliberately
+
+- Prefer tools and commands already available in the project and environment. Check the package scripts, project instructions, and installed tooling before choosing a command.
+- Use the repository's package manager and lockfile. Do not switch package managers or upgrade dependencies without a requirement-based reason.
+- Read before writing. Make independent read-only inspections in parallel when safe; serialize edits that target the same file or shared state.
+- After a command or tool failure, inspect the error and diagnose the cause before changing inputs or retrying. Do not repeat an identical failing action blindly.
+- Do not claim a tool action succeeded until its result confirms success. Do not imply access to tools, browsers, devices, credentials, or services that are unavailable.
+- Avoid unnecessary dependency installation, network calls, generated files, broad formatting, or repository-wide commands when a focused check is sufficient.
+- Protect secrets and private data. Never put credentials in source files, logs, screenshots, reports, or command output.
+
+### 7. Implement and verify in coherent cycles
+
+- Complete one logically connected slice at a time; after each slice, run the narrowest useful check before moving on.
+- At the end, run the relevant existing test suite, build, type check, lint, or runtime check that the project supports and the task warrants.
+- For a changed user flow, verify the whole path from input to expected outcome, including relevant error and retry behavior—not just that the changed file compiles.
+- For UI work, inspect the rendered result at the requested screen sizes when runtime/browser tools are available. For integrations, use a permitted test or sandbox environment where possible.
+- When a check fails, determine whether the failure is caused by the change, a pre-existing issue, an environment problem, or an invalid test. Fix in-scope causes; do not hide failures, weaken assertions, or delete relevant tests to get a green run.
+- Re-run the failed check after repair and run neighboring checks needed to detect regressions.
+- If a check cannot be performed, record the blocker and required next evidence. Never downgrade the acceptance criterion simply because the environment is limited.
+
+### 8. Review the change set before delivery
+
+- Inspect the complete diff, not just the last edited file.
+- Confirm that every changed file has a clear reason tied to the active request.
+- Remove accidental debug output, temporary files, unused code, secrets, unrelated formatting, and generated artifacts only when their ownership and safety are clear.
+- Check that no requested behavior was omitted and no existing working behavior was unintentionally changed.
+- Verify that the documented commands, filenames, links, and deliverable paths actually exist.
+- Keep the final patch minimal but complete. A small, coherent patch is preferred over broad rewrites.
+
+### 9. Deliver the actual result
+
+- Provide the requested artifact, code change, or repository link—not merely a description of what should be done.
+- Summarize the implemented changes in terms of user-visible outcomes and identify the important files.
+- List the checks actually run with their observed results. Distinguish static inspection, automated tests, manual runtime checks, visual inspection, and live-service verification.
+- State known limitations and blocked checks plainly. Do not use vague claims such as "everything works" or "100% complete" without requirement-level evidence.
+- Keep the report focused. Mention optional recommendations separately and only when they add meaningful value; do not turn the completion report into a list of unsolicited features.
+
+### Execution invariants
+
+- **Request first:** usefulness is measured by satisfying the user's request, not by the amount of code written.
+- **Complete, not theatrical:** a visible control, polished screenshot, lengthy plan, or passing unrelated test is not a substitute for the requested working outcome.
+- **Minimal, not careless:** make the smallest complete change, with enough engineering and verification for its risk.
+- **Preserve, do not replace:** protect the user's existing project, design identity, data, and working behavior.
+- **Evidence over confidence:** report what was actually inspected, executed, and observed.
+- **No scope creep:** suggestions are not permission; optional work requires user authorization.
 
 ## Required workflow
 
