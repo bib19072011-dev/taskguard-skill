@@ -91,7 +91,7 @@ class TaskguardSpecificationTests(unittest.TestCase):
             "These are test specifications, not evidence that an AI agent has already executed TASKGUARD successfully.",
             self.cases,
         )
-        self.assertIn("Final case result: Pass / Fail / Unable to assess", self.cases)
+        self.assertIn("**Final case result:** Pass / Fail / Unable to assess", self.cases)
 
 
 if __name__ == "__main__":
