@@ -15,13 +15,13 @@ class TaskguardSpecificationTests(unittest.TestCase):
         cls.cases = CASES_PATH.read_text(encoding="utf-8")
 
     def test_skill_metadata_is_present(self):
-        self.assertRegex(self.skill, r"(?s)^---\\s*\\nname:\\s*taskguard\\s*\\ndescription:\\s*.+?\\n---")
+        self.assertRegex(self.skill, r"(?s)^---\s*\nname:\s*taskguard\s*\ndescription:\s*.+?\n---")
 
     def test_all_twelve_workflow_stages_are_documented(self):
         for number in range(1, 13):
             self.assertRegex(
                 self.skill,
-                rf"(?m)^### {number}\\. ",
+                rf"(?m)^### {number}\. ",
                 msg=f"Missing workflow section {number}",
             )
 
