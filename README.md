@@ -4,14 +4,19 @@
 
 **Verify the work, not just the completion claim.**
 
-TASKGUARD is a scope-first implementation verifier: it protects the user's request, tests what was actually built, repairs authorized gaps, and refuses to turn guesses into proof.
+TASKGUARD is a scope-first execution and verification skill. It helps an AI coding agent understand the request, inspect the existing project, choose a proportionate plan, implement the requested work professionally, verify the actual result, and repair authorized gaps without changing the user's intent.
 
-TASKGUARD is an agent skill for checking whether delivered work actually satisfies the user's original request. It helps an AI coding agent inspect the result requirement by requirement, identify incomplete or superficial implementations, detect regressions and integration issues, and complete missing work without expanding the requested scope.
+It also checks delivery requirement by requirement, identifies incomplete or superficial implementations, detects regressions and integration issues, and refuses to turn guesses into proof.
 
 > The original user request is the source of truth. TASKGUARD is not a feature generator or a general redesign mandate: it does not authorize unrelated features, redesigns, or refactoring.
 
 ## What it checks
 
+- Understands the requested outcome, constraints, exclusions, and deliverables before acting.
+- Chooses a focused, structured, or guarded execution approach according to task size and risk.
+- Inspects the existing project and conventions before editing; plans the smallest complete implementation.
+- Encourages coherent implementation slices, deliberate tool use, diagnosis of failures, and relevant checks.
+- Reviews the final diff and actual deliverables to prevent accidental changes and unfinished work.
 - Breaks the original request into independently verifiable requirements.
 - Defines observable acceptance criteria for each requirement.
 - Inspects actual files, behavior, dependencies, and affected paths.
@@ -43,18 +48,25 @@ Skill-directory conventions differ between tools and versions. Follow the docume
 
 ## Use it
 
-After implementation, give your coding agent a request such as:
+Use TASKGUARD from the beginning when you want the agent to implement a task, not only after the code is written. For example:
 
 ```text
-Use the TASKGUARD skill to verify the implementation against my original request.
-
-Inspect the actual result, check every original requirement separately,
-identify regressions and incomplete or superficial work, and provide
-evidence for each status. Fix in-scope missing requirements where possible,
-then repeat the checks. Do not add features I did not request.
+Use TASKGUARD while implementing this request.
+First understand the requirements and inspect the existing project.
+Choose an approach proportional to the task, then implement the complete
+requested behavior using the project's conventions. Verify each relevant
+flow, diagnose and repair failures, review the final diff, and report
+what was actually tested. Preserve my existing work and do not add
+features or redesigns I did not request.
 ```
 
+For an independent final review, ask the agent to compare the actual result with the original request, check each requirement separately, identify regressions and superficial implementations, provide evidence, repair authorized gaps, and repeat the checks.
+
 For reliable verification, keep the original request available in the conversation or provide it to the agent. If the original request is missing, TASKGUARD instructs the agent not to reconstruct it by guessing.
+
+## Execution quality
+
+For implementation tasks, TASKGUARD uses a proportional workflow: understand the request, inspect the project, plan the smallest complete change, implement coherent slices, verify relevant behavior, review the diff, and deliver the actual result. Small tasks stay focused; high-risk changes receive stronger safeguards. A plan is not treated as implementation when the user asked for a working result.
 
 ## Interface and design verification
 
@@ -106,7 +118,7 @@ Suggestions, reproducible issues, and improvements to the skill instructions are
 
 **تحقّق من العمل الفعلي، لا من ادعاء اكتماله فقط.**
 
-TASKGUARD مهارة لوكلاء الذكاء الاصطناعي تساعد على مقارنة النتيجة المنفذة بطلب المستخدم الأصلي، وفحص المتطلبات واحدًا واحدًا، واكتشاف النواقص والتنفيذ الشكلي والتراجعات ومشكلات الترابط. ويمكنها توجيه الوكيل لإكمال النواقص ضمن النطاق الأصلي ثم إعادة التحقق.
+TASKGUARD مهارة لوكلاء الذكاء الاصطناعي تساعدهم على فهم الطلب وتنفيذه باحترافية، وفحص المشروع قبل التعديل، واختيار خطة مناسبة، وتنفيذ العمل على مراحل ثم اختبار النتيجة ومراجعة التغييرات. كما تقارن النتيجة بطلب المستخدم، وتكتشف النواقص والتنفيذ الشكلي والتراجعات، وتوجّه الوكيل لإصلاح النواقص المصرّح بها دون توسيع النطاق.
 
 هوية المهارة هي حماية طلب المستخدم والتحقق من التنفيذ الفعلي وإصلاح النواقص المصرّح بها دون توسيع النطاق. تميّز بين وجود الكود وفحصه وتشغيل الاختبارات وتجربة التطبيق فعلياً والتحقق من الخدمات الحية. لا تضيف متطلبات أو ميزات لم يطلبها المستخدم، ولا تعمل كبرنامج اختبارات مستقل. وتعتمد قدرتها على الفحص على الملفات والأدوات والصلاحيات المتاحة للوكيل.
 
