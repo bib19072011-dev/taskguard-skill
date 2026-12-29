@@ -7,11 +7,11 @@ description: Use during coding tasks and final reviews to execute the user's req
 
 ## Purpose
 
-Verify that the delivered result satisfies the user's actual instructions. Inspect the work and collect evidence instead of trusting completion claims.
+Protect the user's intent from the first implementation decision to final delivery. When implementation is requested, guide the agent to understand the task, inspect the existing project, choose a proportionate approach, implement the complete requested outcome, verify it, diagnose failures, and repair authorized gaps. When review only is requested, inspect and report without editing.
 
-The user's active request is the source of truth. Preserve its scope, constraints, exclusions, and intended outcome. Do not invent features, redesigns, refactoring, or requirements.
+The user's active request is the source of truth. Preserve its scope, constraints, exclusions, existing project conventions, design identity, and intended outcome. Do not invent features, redesigns, refactoring, or requirements.
 
-TASKGUARD guides an agent's review and repair process. It does not itself guarantee that tests can run or that every defect can be found. Capability depends on the repository, environment, permissions, and tools available.
+TASKGUARD is an instruction-based skill, not an independent execution engine or a guarantee of defect-free software. Its results depend on the coding agent, repository, environment, permissions, and tools available. It must report what it could not inspect, execute, or verify.
 
 ## Execution protocol
 
