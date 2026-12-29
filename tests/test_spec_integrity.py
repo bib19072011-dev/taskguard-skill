@@ -7,6 +7,7 @@ ROOT = Path(__file__).resolve().parents[1]
 SKILL_PATH = ROOT / "taskguard" / "SKILL.md"
 CASES_PATH = ROOT / "tests" / "TEST_CASES.md"
 ROOT_SKILL_PATH = ROOT / "SKILL.md"
+SELF_REVIEW_PATH = ROOT / "tests" / "SELF_REVIEW.md"
 
 
 class TaskguardSpecificationTests(unittest.TestCase):
@@ -15,6 +16,7 @@ class TaskguardSpecificationTests(unittest.TestCase):
         cls.skill = SKILL_PATH.read_text(encoding="utf-8")
         cls.cases = CASES_PATH.read_text(encoding="utf-8")
         cls.root_skill = ROOT_SKILL_PATH.read_text(encoding="utf-8")
+        cls.review = SELF_REVIEW_PATH.read_text(encoding="utf-8")
 
     def test_skill_metadata_is_present(self):
         self.assertRegex(self.skill, r"(?s)^---\s*\nname:\s*taskguard\s*\ndescription:\s*.+?\n---")
@@ -177,6 +179,17 @@ class TaskguardSpecificationTests(unittest.TestCase):
             "## Case 13 — Optional improvements become unauthorized scope creep",
         ):
             self.assertIn(heading, self.cases)
+
+
+    def test_final_report_requires_evidence_class_per_requirement(self):
+        self.assertIn("evidence class (E0–E5)", self.skill)
+        self.assertIn("environment, and concise evidence", self.skill)
+        self.assertIn("unique finding ID", self.skill)
+
+    def test_manual_review_table_lists_all_thirteen_scenarios(self):
+        for number in range(1, 14):
+            self.assertIn(f"| {number} |", self.review)
+        self.assertIn("thirteen controlled scenarios", self.review)
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
