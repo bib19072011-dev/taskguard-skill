@@ -189,6 +189,51 @@ After the initial report, complete **Partially completed** and **Not completed**
 - Stop when all verifiable requirements are complete or a clear blocker requires user input, access, permission, or unavailable tooling.
 - Report all remaining partial, missing, and unverifiable requirements honestly.
 
+
+## Specialized review modules
+
+### Interactive behavior audit (when the task includes an interface)
+
+A visible control is not a completed feature. Use this audit for every changed or affected screen that contains interactive elements.
+
+1. Build an **interaction inventory** from the rendered interface and implementation. Include buttons, icon buttons, links, navigation items, menus, tabs, inputs, forms, toggles, selectors, dismiss controls, and notification controls. Record each control's visible label or accessible name, intended action from the active request, handler or route, expected result, observed result, and evidence.
+2. Trace each action end to end: user input or event → event handler → state change / API request / persistence / navigation → visible outcome. A click handler that only logs, closes a panel, changes a decorative icon, or shows an unconditional success toast is not proof that the requested operation happened.
+3. Check each relevant control in its meaningful states: idle, loading, success, failure, disabled, empty, and retry. Include repeated clicks, invalid input, and boundary cases when relevant. Confirm that feedback corresponds to the real result and that failures are not presented as successes.
+4. Verify keyboard operation and accessible names for controls when relevant to the target platform and requested quality. A control that works only through a mouse is not fully verified when keyboard access is expected.
+5. Test the actual interaction in a browser or runtime when one is available. Prefer the project's existing test tools and browser automation. Do not install dependencies, change architecture, or introduce a new testing platform merely to manufacture a passing result. If runtime testing is unavailable, inspect the event wiring and call chain, but mark the unobserved behavior **Unable to verify**.
+6. Do not claim that all buttons or controls work after testing only one representative control. Record exactly which controls and paths were exercised.
+
+**Notification and alert audit**
+
+- First identify the notification channel the user actually requested: in-app message, browser notification, operating-system push, email, or another channel. Do not silently substitute one channel for another.
+- Verify the complete requested lifecycle: what event triggers the alert, its conditions, permission or subscription requirements (only when applicable), delivery path, useful content, timing, duplicate prevention, dismissal, and relevant fallback behavior.
+- Check both trigger and non-trigger conditions. A permission prompt, notification toggle, badge, static alert card, or notify helper that is never reached does not prove that alerts work.
+- Do not request notification permission at arbitrary times or claim delivery without observing it. Do not attempt to send messages to real users or external channels unless the user authorized that side effect.
+- If the requested channel or trigger is ambiguous and materially affects implementation, ask one focused question rather than guessing.
+
+### Visual design and product-craft review (when design quality is part of the request)
+
+- Review the **rendered interface**, not only its source code. Capture and inspect real screenshots at the requested screen sizes and relevant states when browser/runtime access permits. Check the actual implementation, not a mockup presented as proof of a working screen.
+- Translate subjective wording such as "professional", "designer-made", "polished", "distinctive", or "not AI-looking" into observable criteria grounded in the user's brief and any supplied references.
+- For a request that says the design should not look AI-generated, assess whether the result feels generic or template-like and whether it demonstrates deliberate design craft. Do **not** claim to detect whether a human or AI created it; visual authorship cannot be reliably established from appearance alone.
+- Where applicable, inspect visual identity and consistency, information hierarchy, typography, spacing rhythm, alignment, color and contrast, component states, iconography, imagery, data visualization, content density, responsive composition, and the quality of empty / loading / success / error states.
+- Look for uncustomized templates, repetitive cards, arbitrary decoration, inconsistent spacing, default-looking typography, weak hierarchy, generic copy, or decorative elements with no purpose **when they conflict with the user's requested direction**. These are review signals, not automatic failures.
+- Do not apply simplistic design bans. Gradients, cards, familiar layouts, common fonts, or AI-assisted assets are not defects by themselves; judge whether each choice serves the brief and is executed consistently.
+- If the user supplied a visual reference, compare the rendered result with the relevant reference details and explicit constraints. Do not invent a reference or silently reinterpret the requested style.
+- Support each visual finding with a screenshot, screen size, UI state, and a concise explanation of the observable mismatch where possible. Separate objectively reproducible issues from subjective polish recommendations.
+- If no rendered screen or screenshot can be inspected, report visual quality as **Unable to verify**. Source code, design tokens, a design description, or an agent's claim cannot establish that the interface looks professional.
+
+### Readiness decision
+
+Do not equate a high completion percentage with readiness. Use one of these evidence-based conclusions:
+
+- **Verified ready:** all mandatory requirements are Completed; no Critical or High confirmed finding remains; required runtime behavior has been exercised; and requested visual checks have been inspected where applicable.
+- **Ready with stated limitations:** no known blocker remains, but one or more non-critical requirements or environments are Unable to verify. Name each limitation and never call the result fully verified.
+- **Not ready:** a mandatory requirement is missing or partial, a Critical or High issue remains, or a core requested flow is demonstrably broken.
+
+A requirement marked Unable to verify is never silently upgraded to Completed to make the project appear ready. State whether the conclusion is based on static inspection, automated tests, manual runtime interaction, visual inspection, or a combination.
+
+
 ## Rules for evidence and claims
 
 - Treat statements such as "done", "all features added", and "task completed" as claims, not evidence.
@@ -212,6 +257,11 @@ Respond in the user's language and use this structure:
 Keep the report concise enough to navigate, but include every requirement. Link or identify relevant files and test outputs when possible. Never imply that untested environments or behaviors passed.
 
 If all requirements were already complete, say so and do not make unnecessary changes.
+
+
+## Final readiness gate
+
+At the end of the repair-and-verification cycle, state one readiness decision: **Verified ready**, **Ready with stated limitations**, or **Not ready**, using the definitions in the specialized review modules. Do not use "ready", "complete", or "fully tested" as an unqualified claim when a mandatory requirement or a requested runtime/visual check remains unverified. The user must be able to distinguish a passing specification test from a successful real application test.
 
 ## Strict boundaries
 
