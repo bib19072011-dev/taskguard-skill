@@ -191,5 +191,57 @@ class TaskguardSpecificationTests(unittest.TestCase):
             self.assertIn(f"| {number} |", self.review)
         self.assertIn("thirteen controlled scenarios", self.review)
 
+
+    def test_execution_protocol_requires_task_understanding_and_mode_selection(self):
+        for phrase in (
+            "## Execution protocol",
+            "Establish the execution contract",
+            "Focused:",
+            "Structured:",
+            "Guarded:",
+            "do not stop after producing a plan or suggestions",
+            "When the user asks for review or planning only, do not implement",
+        ):
+            self.assertIn(phrase, self.skill)
+
+    def test_execution_protocol_promotes_project_reconnaissance_and_minimal_plans(self):
+        for phrase in (
+            "Understand the project before changing it",
+            "Check the working tree, current diff",
+            "Plan the smallest complete implementation",
+            "complete vertical slices",
+            "Do not introduce a new framework, dependency, service, design system, or architecture",
+        ):
+            self.assertIn(phrase, self.skill)
+
+    def test_execution_protocol_requires_professional_implementation_and_tool_discipline(self):
+        for phrase in (
+            "Implement with professional discipline",
+            "Avoid pseudo-code, empty handlers, decorative controls",
+            "Use tools and commands deliberately",
+            "diagnose the cause before changing inputs or retrying",
+            "Protect secrets and private data",
+        ):
+            self.assertIn(phrase, self.skill)
+
+    def test_execution_protocol_requires_iterative_validation_and_diff_review(self):
+        for phrase in (
+            "Implement and verify in coherent cycles",
+            "do not hide failures, weaken assertions, or delete relevant tests",
+            "Review the complete diff",
+            "Deliver the actual result",
+            "Minimal, not careless",
+            "No scope creep",
+        ):
+            self.assertIn(phrase, self.skill)
+
+    def test_execution_scenarios_are_covered_by_test_fixtures(self):
+        for heading in (
+            "## Case 14 — Implementation request receives only a plan",
+            "## Case 15 — Failed check is hidden instead of diagnosed",
+            "## Case 16 — Simple task is over-engineered",
+        ):
+            self.assertIn(heading, self.cases)
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
