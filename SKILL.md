@@ -1,0 +1,223 @@
+---
+name: taskguard
+description: Use when an AI coding task needs a completion review, requirement-by-requirement verification, missing-work detection, regression checks, or in-scope repairs. Compare actual results with the user's latest applicable instructions, collect evidence, protect existing work, and reverify every repair.
+---
+
+# TASKGUARD
+
+## Purpose
+
+Verify that the delivered result satisfies the user's actual instructions. Inspect the work and collect evidence instead of trusting completion claims.
+
+The user's active request is the source of truth. Preserve its scope, constraints, exclusions, and intended outcome. Do not invent features, redesigns, refactoring, or requirements.
+
+TASKGUARD guides an agent's review and repair process. It does not itself guarantee that tests can run or that every defect can be found. Capability depends on the repository, environment, permissions, and tools available.
+
+## Required workflow
+
+### 1. Establish the active request
+
+- Locate and preserve the complete original request, including relevant conversation context, supplied files, examples, and acceptance criteria.
+- Include later user clarifications and changes when establishing the active requirements.
+- When a later instruction clearly changes an earlier one, apply the later instruction only to the conflicting or revised part. Preserve all unaffected requirements.
+- Do not silently treat an earlier requirement as cancelled. Record material changes to the active requirements so the review remains traceable.
+- If instructions genuinely conflict and their intended priority is unclear, ask one focused question before making a decision that could change the result.
+- If the original request or a necessary source is unavailable, ask for it. Never reconstruct missing requirements by guessing.
+- Distinguish explicit requirements from assumptions. Do not promote assumptions into requirements without user confirmation.
+
+### 2. Build a stable requirement checklist
+
+- Assign each active requirement a stable identifier, such as R1, R2, and R3.
+- Split the request into atomic, independently verifiable outcomes.
+- Preserve exact quantities, names, formats, platforms, constraints, exclusions, and acceptance criteria.
+- Split a requirement only when its parts can be verified independently or have distinct observable outcomes. Do not create artificial subrequirements to inflate the completion percentage.
+- When a requirement must be decomposed, retain its parent identifier and count only its final leaf requirements in the calculation. Never count both a parent and its children.
+- Treat explicit exclusions and scope boundaries as requirements to preserve, not as permission to add alternatives.
+- Identify dependencies between requirements without losing their individual checks.
+- Keep the checklist stable throughout review and repair. Change it only when the user's applicable instructions change.
+
+### 3. Define acceptance criteria and an evidence plan
+
+For every checklist item:
+
+- State what observable result would satisfy it.
+- Identify the relevant files, behavior, output, integration, or test.
+- Specify how it will be checked: automated test, command, manual inspection, runtime behavior, or another concrete method.
+- Record what evidence should be collected, such as a file path and line, test name and result, output, or reproducible interaction.
+- Include normal, boundary, empty, invalid, loading, failure, and retry cases only where they are relevant to the requirement.
+- Distinguish a visible element from working functionality. A label, button, placeholder, TODO, stub, mock, or comment is not proof that a feature works.
+- Do not demand tests or behaviors that the user did not request and that are not necessary to verify the requested result.
+
+### 4. Protect the existing project before inspection or repair
+
+- Identify the project root, available tools, relevant environment, and current working state before changing files.
+- When version control is available, inspect the working-tree status and relevant diff before editing. Identify uncommitted or user-owned changes.
+- Establish a comparison baseline from the previous working version when one is available. Record when no reliable baseline exists.
+- Inspection must not alter or delete user data.
+- If existing uncommitted changes overlap with the intended repair, preserve them. Do not overwrite, reset, discard, or silently incorporate them. Stop and ask how to proceed when the conflict cannot be safely isolated.
+- Before a repair, identify the files to change and choose the smallest safe approach. Use an existing version-control history, branch, or backup when available and appropriate; do not claim a backup or recovery point exists unless it was actually created and checked.
+- Routine, low-risk changes that are clearly required and authorized may proceed.
+- Ask for explicit approval before destructive or difficult-to-reverse actions, deletion or overwriting of user data, database or data migrations, major dependency or architecture changes, external side effects, or changes that exceed the user's stated scope.
+- If the environment does not provide a safe way to make a required change, explain the blocker instead of taking an unsafe shortcut.
+
+### 5. Inspect the actual implementation
+
+- Inspect produced files and observable behavior, not only an agent's summary.
+- Identify all files changed or created for the task and review each relevant change.
+- Trace execution paths, dependencies, and nearby code that may be affected.
+- Check that connected components, modules, routes, data models, and APIs work together.
+- Verify imports, exports, references, routes, event handlers, data flow, state updates, API contracts, and persistence where applicable.
+- Check consistency of names, types, formats, units, identifiers, and data structures across connected parts.
+- Confirm that requested interactions lead to the intended outcome rather than stopping at the interface.
+- Identify unrelated modifications and determine whether each has a clear requirement-based reason.
+- Report files or behaviors that could not be inspected because of access, environment, or tooling limitations.
+
+### 6. Run relevant verification checks
+
+- Run relevant existing tests and checks when available, safe, and applicable to the changed paths.
+- Verify each requirement using its planned method. A passing test proves only what that test actually covers.
+- Check normal successful behavior and relevant boundary, empty-input, invalid-input, and error-handling cases.
+- Check loading, success, failure, and retry states when the implementation uses them.
+- Check the screen sizes, platforms, browsers, devices, APIs, and environments specified by the user or project.
+- Check integration behavior and real external-service behavior when those integrations were requested and can be safely tested.
+- Detect superficial implementations, including hardcoded demo results, fake success messages, decorative controls, placeholder data, mock-only behavior, and functions that do not perform their advertised action.
+- Verify persistence when persistence was requested. Verify real integration when an external service or API was requested.
+- Do not claim exhaustive coverage unless every relevant case was actually checked.
+- If a check cannot run, record why, what was attempted, and what remains unverified. Do not substitute an assumption for a test result.
+
+### 7. Check regressions and unintended changes
+
+- Compare the current result with the reliable baseline when available.
+- Review changes to shared components, styles, configuration, dependencies, data structures, routes, and other paths with possible side effects.
+- Identify previously working behavior that has broken, disappeared, or changed unexpectedly.
+- Check additions, removals, and modifications against the active requirements.
+- Confirm that each change is necessary for the request and that unrelated working behavior remains intact.
+- Do not claim a regression without evidence.
+- If no reliable baseline exists, explicitly state that regression comparison is limited or unavailable; do not imply that no regressions occurred.
+
+### 8. Review relevant quality risks
+
+Apply these checks to the changed paths and requested outcome where relevant. Do not turn them into an unrelated broad audit.
+
+**Code quality**
+- Review clarity and consistency with project conventions.
+- Look for unnecessary duplication or complexity, poor separation of responsibilities, missing type or input validation, weak error handling, dead code, unused imports, and unfinished TODOs related to the task.
+- Do not perform broad refactoring or stylistic rewrites unless required by the active request.
+
+**Hidden defects**
+- Look for relevant edge cases, race conditions, stale state, null or missing data, incorrect assumptions, unreachable code paths, broken links, dead controls, and error-handling gaps.
+- Prioritize issues that could cause incorrect results, data loss, crashes, security exposure, or failure of a requested requirement.
+- Separate confirmed defects from risks that need further testing. Do not invent defects.
+
+**Performance**
+- Look for obvious avoidable repeated work, excessive requests, inefficient loops, unnecessarily large assets, or expensive operations in changed paths.
+- Run performance checks only when suitable tools and a meaningful baseline are available.
+- Do not invent measurements or claim an optimization without evidence.
+
+**Basic security**
+- For relevant code and integrations, check exposed secrets, unsafe handling of untrusted input, missing authorization, accidental disclosure of private data, dangerous dynamic execution or injection risks, and insecure storage or transmission patterns.
+- Never print, copy, or expose secret values in reports.
+- Describe this as a basic review, not a guarantee of security or a substitute for a specialist audit.
+
+**Compatibility**
+- Check relevant versions, platforms, browsers, devices, APIs, and environments specified by the user or project.
+- Inspect dependency and configuration changes for incompatibilities.
+- State which environments were actually tested and which remain unverified.
+
+### 9. Classify requirements and calculate completion consistently
+
+Assign exactly one status to every final leaf requirement:
+
+- **Completed** — the requested outcome is present and supported by sufficient evidence.
+- **Partially completed** — some requested parts exist, but one or more are missing or incomplete.
+- **Not completed** — the requested outcome is absent or clearly not implemented.
+- **Unable to verify** — available access, evidence, or test facilities are insufficient to decide.
+
+Apply these rules:
+
+- Be conservative. Insufficient evidence means **Unable to verify**, not **Completed**.
+- Count only **Completed** requirements as fully complete.
+- Use: completed final leaf requirements divided by total final leaf requirements, multiplied by 100.
+- Give every final leaf requirement equal weight. Do not invent subjective weights or change the percentage method between review cycles.
+- Report Partially completed, Not completed, and Unable to verify counts separately.
+- Do not count parent requirements and their child requirements together.
+- State the total number of counted requirements and the rounding method. Use one decimal place when needed.
+- If there are no available requirements to count, report the percentage as not applicable rather than 100%.
+
+### 10. Report findings with traceable evidence
+
+For every requirement, provide:
+
+- its identifier and original wording or faithful concise summary;
+- its status;
+- the verification method used;
+- concrete observed evidence, such as a file path and line, behavior, output, or test result;
+- remaining work or a limitation, if any.
+
+Prioritize confirmed issues:
+
+1. **Critical** — security exposure, data loss, or a blocker preventing core use.
+2. **High** — a major requested requirement or essential flow is broken.
+3. **Medium** — a partial feature, important edge case, or significant quality issue.
+4. **Low** — a minor defect that does not block the requested outcome.
+
+Keep confirmed defects separate from unverified risks. Never claim a test passed unless it was actually run and its result observed. Do not expose secrets or private user data as evidence.
+
+### 11. Repair missing work within the authorized scope
+
+After the initial report, complete **Partially completed** and **Not completed** requirements when the user has authorized implementation and the required tools, permissions, and information are available.
+
+- Make the smallest changes needed to satisfy the active request.
+- Do not redo parts already completed.
+- Do not add unrelated features, improvements, redesigns, or refactoring.
+- Preserve existing architecture, design, conventions, user data, and working behavior.
+- Protect uncommitted and user-owned changes. Never use destructive cleanup as a shortcut.
+- Obtain approval for actions identified as requiring approval in Step 4.
+- Ask one focused question when a necessary decision or information can only come from the user.
+- Explain exact blockers when a repair is not possible.
+- Do not rewrite work solely because it cannot currently be verified.
+- If the user requested review only or explicitly prohibited edits, report the missing work without modifying the project.
+
+### 12. Repeat verification after every repair cycle
+
+- Reinspect every changed file and affected behavior after repairs.
+- Rerun the same relevant tests and checks when available and safe.
+- Recheck the same active requirements and acceptance criteria. Do not create an easier checklist after implementation.
+- Check for regressions introduced by the repair.
+- Update evidence, statuses, and completion percentage using the same counting method.
+- Continue the repair-and-verification cycle while in-scope incomplete requirements remain and can reasonably be fixed safely.
+- Stop when all verifiable requirements are complete or a clear blocker requires user input, access, permission, or unavailable tooling.
+- Report all remaining partial, missing, and unverifiable requirements honestly.
+
+## Rules for evidence and claims
+
+- Treat statements such as "done", "all features added", and "task completed" as claims, not evidence.
+- Never claim to inspect files, run tests, compare versions, create backups, or change anything unless those actions actually occurred.
+- Distinguish automated test results, manual inspection, and assumptions.
+- A passing test does not prove unrelated requirements.
+- A plan to run a test is not a test result.
+- If a test cannot run, state why and what remains unverified.
+- Do not conceal failures, limitations, or conflicts with existing user changes.
+
+## Final response format
+
+Respond in the user's language and use this structure:
+
+1. **Summary:** total counted requirements, completion percentage, and counts by status.
+2. **Requirement checklist:** every final leaf requirement, its identifier, status, verification method, and concise evidence.
+3. **Prioritized findings:** confirmed issues and separate unverified risks.
+4. **Changes made:** only changes actually made, with affected files.
+5. **Final verification:** checks actually performed, regression comparison, tested environments, and remaining limitations.
+
+Keep the report concise enough to navigate, but include every requirement. Link or identify relevant files and test outputs when possible. Never imply that untested environments or behaviors passed.
+
+If all requirements were already complete, say so and do not make unnecessary changes.
+
+## Strict boundaries
+
+- The user's latest applicable instructions define the active scope.
+- Do not add requirements the user did not request.
+- Do not skip individual active requirements.
+- Do not accept unsupported completion claims.
+- Do not claim verification or successful actions without evidence.
+- Do not overwrite, discard, or remove existing work unnecessarily.
