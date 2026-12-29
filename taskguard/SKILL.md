@@ -1,6 +1,6 @@
 ---
 name: taskguard
-description: Use when an AI coding task needs a completion review, requirement-by-requirement verification, missing-work detection, regression checks, or in-scope repairs. Compare actual results with the user's latest applicable instructions, collect evidence, protect existing work, and reverify every repair.
+description: Use to verify AI coding work against the user's latest request, detect incomplete or fake behavior, assess requested UI quality, gather evidence, repair in-scope defects, and reverify without scope creep.
 ---
 
 # TASKGUARD
