@@ -41,7 +41,7 @@ class TaskguardSpecificationTests(unittest.TestCase):
         for phrase in (
             "fake success messages",
             "mock-only behavior",
-            "visible interface",
+            "decorative controls",
             "persistence",
         ):
             self.assertIn(phrase, self.skill)
