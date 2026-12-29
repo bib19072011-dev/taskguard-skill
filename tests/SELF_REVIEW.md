@@ -87,8 +87,30 @@
 
 **Walkthrough result:** Covered by the written instructions. The 83.3% is the expected result for this controlled fixture, not a percentage produced by an external agent.
 
+### Case 9 — Dead controls and notification behavior
+
+**Expected decision:** Inventory every requested control independently. Trace search, favorite persistence, unit conversion, refresh, and alert delivery from input through handler and underlying operation to observed outcome. A visual toggle, no-op handler, or unconditional toast is not proof of completion. The notification channel and trigger must match the brief.
+
+**Skill coverage:** The Interactive behavior audit requires an interaction inventory and end-to-end trace. The Notification and alert audit checks channel, trigger and non-trigger conditions, delivery, and permission only when applicable. Runtime paths that cannot be exercised remain Unable to verify.
+
+**Walkthrough result:** Covered by the written instructions. This is a manual specification walkthrough, not an actual coding-agent execution against a running weather app.
+
+### Case 10 — Professional design brief implemented as a generic template
+
+**Expected decision:** Inspect rendered desktop and mobile screenshots, compare them with the supplied brand direction, and identify concrete visual mismatches. Interpret "not AI-looking" as a request for deliberate design craft, not authorship detection. Do not impose simplistic rules against gradients or cards.
+
+**Skill coverage:** The Visual design and product-craft review requires rendered evidence, evaluates relevant visual criteria and responsive composition, distinguishes objective defects from subjective polish, and marks missing screenshot evidence Unable to verify.
+
+**Walkthrough result:** Covered by the written instructions. No screenshots or independent designer review were supplied for this walkthrough.
+
+### Case 11 — Source-only confidence mistaken for runtime proof
+
+**Expected decision:** Static checks may be reported as passing, but actual browser interactions and rendered responsive behavior remain Unable to verify without runtime evidence.
+
+**Skill coverage:** The interaction audit, visual review, evidence rules and readiness gate prohibit source-only claims of runtime or visual success.
+
+**Walkthrough result:** Covered by the written instructions. No external coding-agent run was performed.
+
 ## Overall conclusion
 
-The current skill text addresses the expected decision in all eight scenarios (**8/8 covered in this manual specification walkthrough**).
-
-This result must not be described as eight passed coding-agent tests. The next validation level is to provide each fixture to a fresh external coding-agent session with TASKGUARD loaded, capture its actual report and actions, and score the criteria in `TEST_CASES.md`.
+The written specification now covers eleven controlled scenarios, including dead controls, alert delivery, generic-template design mismatches, and the difference between source-level checks and real runtime evidence. This remains a manual specification coverage review—not eleven successful coding-agent runs. The automated integrity workflow checks the consistency and presence of these rules; independent agent execution is still a separate validation level.
