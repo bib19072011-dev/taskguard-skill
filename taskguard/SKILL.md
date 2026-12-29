@@ -295,8 +295,8 @@ A requirement marked Unable to verify is never silently upgraded to Completed to
 Respond in the user's language and use this structure:
 
 1. **Summary:** total counted requirements, completion percentage, and counts by status.
-2. **Requirement checklist:** every final leaf requirement, its identifier, status, verification method, and concise evidence.
-3. **Prioritized findings:** confirmed issues and separate unverified risks.
+2. **Requirement checklist:** every final leaf requirement, its identifier, status, evidence class (E0–E5), verification method, environment, and concise evidence.
+3. **Prioritized findings:** unique finding ID, linked requirement, severity, confidence, reproducible evidence, expected versus observed result, and separate unverified risks. Keep optional recommendations in their own section.
 4. **Changes made:** only changes actually made, with affected files.
 5. **Final verification:** checks actually performed, regression comparison, tested environments, and remaining limitations.
 
