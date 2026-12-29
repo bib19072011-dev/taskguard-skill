@@ -296,5 +296,16 @@ class TaskguardSpecificationTests(unittest.TestCase):
         self.assertIn("Use TASKGUARD from the beginning", readme)
         self.assertIn("small tasks stay focused", readme.lower())
 
+
+    def test_purpose_covers_execution_review_and_preservation(self):
+        for phrase in (
+            "Protect the user's intent from the first implementation decision to final delivery",
+            "When implementation is requested",
+            "When review only is requested",
+            "existing project conventions, design identity",
+            "instruction-based skill, not an independent execution engine",
+        ):
+            self.assertIn(phrase, self.skill)
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
