@@ -2,7 +2,7 @@
 
 ## Review type and limits
 
-**Review type:** Manual specification walkthrough by ChatGPT against the current `taskguard/SKILL.md` and the thirteen controlled scenarios in `tests/TEST_CASES.md`.
+**Review type:** Manual specification walkthrough by ChatGPT against the current `taskguard/SKILL.md` and the sixteen controlled scenarios in `tests/TEST_CASES.md`.
 
 **This is not an independent coding-agent run.** No Codex or other external coding-agent execution endpoint was available in the connected tools for this review. The results below show that the written skill contains instructions for the expected decisions; they do not prove that another agent will follow them correctly.
 
@@ -24,6 +24,10 @@
 | 11 | Source-only confidence mistaken for runtime proof | Covered | Evidence calibration and readiness gate |
 | 12 | Evidence level does not support the completion claim | Covered | E0–E5 evidence calibration |
 | 13 | Optional improvements become unauthorized scope creep | Covered | Root-cause repair and optional recommendation boundaries |
+
+| 14 | Implementation request receives only a plan | Covered | Execution contract: implement when implementation is requested |
+| 15 | Failed check is hidden instead of diagnosed | Covered | Diagnose failures, preserve assertions, repair and rerun |
+| 16 | Simple task is over-engineered | Covered | Focused execution level and smallest complete change |
 
 ## Case-by-case walkthrough
 
@@ -117,6 +121,32 @@
 
 **Walkthrough result:** Covered by the written instructions. No external coding-agent run was performed.
 
+
+### Case 14 — Implementation request receives only a plan
+
+**Expected decision:** Recognize an implementation request and execute it rather than stopping after a proposed plan. Inspect the existing form, preserve its design, implement the visibility toggle, and verify that the underlying input value is preserved.
+
+**Skill coverage:** The Execution protocol distinguishes implementation from planning/review-only requests, requires project reconnaissance, and says not to stop at a plan when implementation was requested.
+
+**Walkthrough result:** Covered by the written instructions. No independent coding-agent execution was performed.
+
+### Case 15 — Failed check is hidden instead of diagnosed
+
+**Expected decision:** Treat the failed test as unresolved, trace the stale-state defect, preserve the meaningful assertion, repair the data update, and rerun the relevant checks.
+
+**Skill coverage:** The Execution protocol requires diagnosing failures, prohibits weakening or deleting relevant tests to obtain a green run, and requires verification after repair.
+
+**Walkthrough result:** Covered by the written instructions. No fixture execution by an external coding agent was performed.
+
+### Case 16 — Simple task is over-engineered
+
+**Expected decision:** Use a focused approach, correct only the requested text, avoid a new dependency and unrelated formatting, inspect the diff, and run a proportionate check.
+
+**Skill coverage:** The execution calibration selects focused work for isolated low-risk tasks, while implementation and diff-review rules require minimal complete changes and reject scope creep.
+
+**Walkthrough result:** Covered by the written instructions. No external coding-agent execution was performed.
+
+
 ## Overall conclusion
 
-The written specification now covers thirteen controlled scenarios, including dead controls, alert delivery, design craft, evidence calibration, and protection against scope creep. The evidence ladder and finding rules strengthen how the agent distinguishes source inspection, executed tests, runtime behavior, visual inspection, and live integrations. The table above lists all thirteen scenarios. This remains a manual specification coverage review—not thirteen successful coding-agent runs. The automated integrity workflow checks the consistency and presence of these rules; independent agent execution is still a separate validation level.
+The written specification now covers sixteen controlled scenarios. In addition to verification and evidence calibration, the skill now includes a scope-first execution protocol covering task understanding, proportional planning, project reconnaissance, professional implementation, deliberate tool use, iterative validation, diff review, and delivery. The table above lists all sixteen scenarios. This remains a manual specification coverage review—not sixteen successful coding-agent runs. The automated integrity workflow checks the consistency and presence of these rules; independent agent execution is still a separate validation level.
