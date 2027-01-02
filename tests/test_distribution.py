@@ -84,6 +84,10 @@ class DistributionTests(unittest.TestCase):
             "ROADMAP.md",
             "REMAINING-ISSUES.md",
             "examples/quick-start.md",
+            "ISSUE-TRIAGE.md",
+            "docs/index.html",
+            "docs/REPOSITORY-TOPICS.md",
+            ".github/workflows/pages.yml",
         ):
             with self.subTest(path=relative):
                 self.assertTrue((ROOT / relative).is_file())
@@ -95,6 +99,23 @@ class DistributionTests(unittest.TestCase):
         self.assertIn("Copyright (c) 2027 bib19072011-dev", license_text)
         self.assertIn("THE SOFTWARE IS PROVIDED \"AS IS\"", license_text)
         self.assertIn("[MIT License](LICENSE)", readme)
+
+    def test_project_page_and_deploy_workflow_exist(self):
+        page = (ROOT / "docs" / "index.html").read_text(encoding="utf-8")
+        workflow = (ROOT / ".github" / "workflows" / "pages.yml").read_text(encoding="utf-8")
+        self.assertIn("Verify the work.", page)
+        self.assertIn('lang="ar"', page)
+        self.assertIn("actions/upload-pages-artifact@v4", workflow)
+        self.assertIn("actions/deploy-pages@v4", workflow)
+        self.assertIn("pages: write", workflow)
+
+    def test_issue_triage_process_and_topics_are_documented(self):
+        triage = (ROOT / "ISSUE-TRIAGE.md").read_text(encoding="utf-8")
+        topics = (ROOT / "docs" / "REPOSITORY-TOPICS.md").read_text(encoding="utf-8")
+        self.assertIn("once a week", triage)
+        self.assertIn("7 calendar days", triage)
+        self.assertIn("agent-skills", topics)
+        self.assertIn("remains pending", topics)
 
     def test_issue_forms_capture_reproduction_and_evidence(self):
         bug = (ROOT / ".github" / "ISSUE_TEMPLATE" / "bug_report.yml").read_text(encoding="utf-8")
