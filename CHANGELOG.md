@@ -11,6 +11,7 @@ Notable changes to TASKGUARD are recorded here. This file tracks repository chan
 - Detailed Claude Code plugin packaging alongside the standard Agent Skill folder.
 - Codex and Claude installation guidance, compatibility matrix, quick-start example, contribution guide, security policy, roadmap, and issue templates.
 - A synchronization script and CI check for generated skill copies.
+- Installation update steps, troubleshooting guidance, and an explanation of how TASKGUARD complements ordinary code review.
 
 ### Improved
 - Keep `taskguard/SKILL.md` as the single source of truth for generated copies.
