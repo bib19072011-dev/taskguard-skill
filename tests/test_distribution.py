@@ -129,7 +129,7 @@ class DistributionTests(unittest.TestCase):
     def test_remaining_list_does_not_label_illustrative_example_as_agent_run(self):
         remaining = (ROOT / "REMAINING-ISSUES.md").read_text(encoding="utf-8")
         example = (ROOT / "examples" / "quick-start.md").read_text(encoding="utf-8")
-        self.assertIn("only work that is still open", remaining)
+        self.assertIn("work that is still open after the repository changes", remaining)
         self.assertIn("illustrative, not a real external evaluation", remaining)
         self.assertIn("illustrative controlled example", example)
 
