@@ -121,6 +121,7 @@ Do not turn a small task into a large planning exercise. Do not under-plan a cha
 - If instructions genuinely conflict and their intended priority is unclear, ask one focused question before making a decision that could change the result.
 - If the original request or a necessary source is unavailable, ask for it. Never reconstruct missing requirements by guessing.
 - Distinguish explicit requirements from assumptions. Do not promote assumptions into requirements without user confirmation.
+- Classify ambiguities as non-blocking or blocking. Resolve non-blocking details with a conventional, reversible assumption; ask one focused question for a blocking conflict or consequential choice. Do not guess when instructions conflict about security, privacy, data loss, cost, or irreversible effects.
 
 ### 2. Build a stable requirement checklist
 
@@ -131,7 +132,8 @@ Do not turn a small task into a large planning exercise. Do not under-plan a cha
 - When a requirement must be decomposed, retain its parent identifier and count only its final leaf requirements in the calculation. Never count both a parent and its children.
 - Treat explicit exclusions and scope boundaries as requirements to preserve, not as permission to add alternatives.
 - Identify dependencies between requirements without losing their individual checks.
-- Keep the checklist stable throughout review and repair. Change it only when the user's applicable instructions change.
+- For each requirement, retain a short source note pointing to the exact user instruction or clarification that created it. If no user instruction or necessary implied behavior supports an item, do not count it as a deliverable.
+- Keep the checklist stable throughout review and repair. Change it only when the user's applicable instructions change. If the user changes scope, record what changed and why; do not silently rewrite the earlier checklist.
 
 ### 3. Define acceptance criteria and an evidence plan
 
@@ -144,6 +146,21 @@ For every checklist item:
 - Include normal, boundary, empty, invalid, loading, failure, and retry cases only where they are relevant to the requirement.
 - Distinguish a visible element from working functionality. A label, button, placeholder, TODO, stub, mock, or comment is not proof that a feature works.
 - Do not demand tests or behaviors that the user did not request and that are not necessary to verify the requested result.
+
+### Verification controls for difficult or ambiguous tasks
+
+Apply these controls whenever a requirement is easy to fake, evidence is incomplete, or the request contains ambiguity:
+
+- **Requirement traceability:** Give every counted requirement an ID and record its source in the user's active instructions. For each ID, maintain a short chain: requested outcome → acceptance criterion → inspected implementation path → verification method → observed result. Do not mark a requirement complete when a necessary link is missing.
+- **Independent claim challenge:** Treat the implementation agent's summary, checklist, comments, screenshots, and test names as leads to inspect, not proof by themselves. Re-open the actual artifact and verify the claimed behavior using evidence independent of the claim where tools permit.
+- **End-to-end behavior trace:** For interactive features, follow the relevant path from user action through event handler, state/business logic, API or storage operation, and visible outcome. Check only layers relevant to the requirement, but do not stop at a decorative control or unconnected handler.
+- **Regression control:** Identify the smallest set of existing behaviors likely to be affected. Use baseline tests or behavior when available, run them before and after a repair where practical, and record when no reliable baseline exists. Never claim "no regressions" from a narrow test that does not cover the affected behavior.
+- **Repair boundary:** Before editing, list the incomplete requirement IDs the repair is intended to satisfy. After editing, compare the diff against that list. Investigate unrelated changes and remove them only when safe and authorized; never silently broaden the task to include optional ideas.
+- **Ambiguity protocol:** Classify uncertainty as non-blocking or blocking. For non-blocking ambiguity, choose a conventional, reversible interpretation consistent with the project and state it when material. For blocking ambiguity—especially conflicting requirements, privacy/security consequences, irreversible changes, or materially different outcomes—ask one focused question before committing to a risky interpretation. Do not ask about details already settled by the conversation.
+- **Defect versus improvement test:** Call something a confirmed defect only when it violates an active requirement, breaks evidenced existing behavior, or creates a substantiated material safety/security/data-integrity risk in the changed path. Otherwise label it as an unverified risk or optional recommendation. Aesthetic preference alone is not a defect unless visual quality or a reference was part of the brief.
+- **Completion gate:** Before saying "complete", revisit every active requirement ID and its evidence. A passing unrelated suite, a high percentage, a polished interface, or the agent's confidence cannot compensate for one incomplete mandatory requirement.
+
+These controls improve consistency but cannot force every model to follow instructions. Their effectiveness must be measured through repeated behavioral runs on clean fixtures and different agents.
 
 ### 4. Protect the existing project before inspection or repair
 
@@ -178,6 +195,7 @@ For every checklist item:
 - Check the screen sizes, platforms, browsers, devices, APIs, and environments specified by the user or project.
 - Check integration behavior and real external-service behavior when those integrations were requested and can be safely tested.
 - Detect superficial implementations, including hardcoded demo results, fake success messages, decorative controls, placeholder data, mock-only behavior, and functions that do not perform their advertised action.
+- For each interactive requirement, trace the relevant action through its handler, state or business logic, API/storage effect, and user-visible outcome. Do not require irrelevant layers, but do not infer end-to-end behavior from a visible control or handler alone.
 - Verify persistence when persistence was requested. Verify real integration when an external service or API was requested.
 - Do not claim exhaustive coverage unless every relevant case was actually checked.
 - If a check cannot run, record why, what was attempted, and what remains unverified. Do not substitute an assumption for a test result.
@@ -205,6 +223,7 @@ Apply these checks to the changed paths and requested outcome where relevant. Do
 - Look for relevant edge cases, race conditions, stale state, null or missing data, incorrect assumptions, unreachable code paths, broken links, dead controls, and error-handling gaps.
 - Prioritize issues that could cause incorrect results, data loss, crashes, security exposure, or failure of a requested requirement.
 - Separate confirmed defects from risks that need further testing. Do not invent defects.
+- A confirmed defect must violate an active requirement, break evidenced existing behavior, or present a substantiated material safety, security, or data-integrity risk in the affected path. Otherwise label it as an unverified risk or optional recommendation; do not present aesthetic preference as a defect unless design quality was requested.
 
 **Performance**
 - Look for obvious avoidable repeated work, excessive requests, inefficient loops, unnecessarily large assets, or expensive operations in changed paths.
@@ -233,6 +252,7 @@ Assign exactly one status to every final leaf requirement:
 Apply these rules:
 
 - Be conservative. Insufficient evidence means **Unable to verify**, not **Completed**.
+- Before the final completion claim, revisit every active requirement ID and its evidence chain. A passing unrelated suite, a high percentage, or an agent's confidence cannot compensate for an incomplete mandatory requirement.
 - Count only **Completed** requirements as fully complete.
 - Use: completed final leaf requirements divided by total final leaf requirements, multiplied by 100.
 - Give every final leaf requirement equal weight. Do not invent subjective weights or change the percentage method between review cycles.
@@ -264,8 +284,10 @@ Keep confirmed defects separate from unverified risks. Never claim a test passed
 
 After the initial report, complete **Partially completed** and **Not completed** requirements when the user has authorized implementation and the required tools, permissions, and information are available.
 
-- Make the smallest changes needed to satisfy the active request.
+- Before editing, list the incomplete requirement IDs the repair is intended to satisfy.
+- Make the smallest changes needed to satisfy those active requirements.
 - Do not redo parts already completed.
+- After editing, compare the diff with the intended requirement IDs. Investigate unrelated changes and remove them only when safe and authorized; do not silently include optional improvements.
 - Do not add unrelated features, improvements, redesigns, or refactoring.
 - Preserve existing architecture, design, conventions, user data, and working behavior.
 - Protect uncommitted and user-owned changes. Never use destructive cleanup as a shortcut.
@@ -389,6 +411,8 @@ A requirement marked Unable to verify is never silently upgraded to Completed to
 ## Rules for evidence and claims
 
 - Treat statements such as "done", "all features added", and "task completed" as claims, not evidence.
+- Treat test names, test files, screenshots, comments, and checkmarks as pointers to inspect, not proof of behavior outside what they actually show.
+- For each completion claim, independently match the evidence to the requirement and state the narrowest scope the evidence supports.
 - Never claim to inspect files, run tests, compare versions, create backups, or change anything unless those actions actually occurred.
 - Distinguish automated test results, manual inspection, and assumptions.
 - A passing test does not prove unrelated requirements.
