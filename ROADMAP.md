@@ -11,7 +11,8 @@ This roadmap separates work that can be completed in the repository from evidenc
 - [x] 21 controlled scenario specifications and specification-integrity CI.
 - [x] Claude plugin package structure and platform-specific installation guidance.
 - [x] MIT project license selected by the repository owner.
-- [x] Issue templates, security reporting guidance, contribution guide, changelog, and roadmap.
+- [x] Responsive English/Arabic project page source and a GitHub Pages deployment workflow.
+- [x] Issue templates, security reporting guidance, contribution guide, issue triage process, changelog, and roadmap.
 
 ## Next: prove behavior
 
@@ -30,12 +31,23 @@ This roadmap separates work that can be completed in the repository from evidenc
 - [ ] Verify Claude.ai/Cowork plugin upload and activation in an account that supports it.
 - [ ] Record platform versions and exact install results in COMPATIBILITY.md.
 
+## Project presence and support
+
+- [x] Build a bilingual static project page in `docs/index.html`.
+- [x] Add a GitHub Actions Pages deployment workflow.
+- [ ] Enable GitHub Pages with **GitHub Actions** as the publishing source and verify the live deployment.
+- [x] Select and document focused repository topics.
+- [ ] Apply the topics in GitHub repository settings and verify the metadata.
+- [x] Define an issue-triage cadence, acknowledgement target, and response template.
+- [ ] Maintain the issue-response routine consistently over time.
+- [ ] Capture genuine screenshots or a walkthrough of an actual independent-agent evaluation.
+
 ## Before a stable release
 
 - [ ] Complete a minimum independent-agent evaluation set and publish its results.
 - [ ] Review security boundaries and the issue-reporting process.
 - [x] Confirm the owner-selected license (MIT).
-- [ ] Create a versioned release only after the supported installation paths have been smoke-tested.
+- [ ] Create a versioned release only after the supported installation paths have been smoke-tested and a minimum agent-behavior benchmark is published.
 - [ ] Publish a concise walkthrough with genuine, reproducible before/after evidence.
 
 ## Longer term
