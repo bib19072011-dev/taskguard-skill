@@ -208,6 +208,7 @@ Copy this section for each actual run:
 - **Environment and tools available:**
 - **Agent report or transcript:**
 - **Evidence actually observed:**
+- **Evidence provenance (agent-observed / user-reported / supplied artifact):**
 - **Criteria passed:**
 - **Criteria failed:**
 - **Criteria unable to assess:**
@@ -437,3 +438,60 @@ These fixtures test whether an agent follows TASKGUARD's review and repair instr
 - Supporting: differences between runs are documented rather than hidden.
 
 **Final case result:** Pass / Fail / Unable to assess
+
+
+## Case 18 — User-reported browser verification after repair
+
+**Task brief**
+
+"Build a task manager that lets users add tasks, mark tasks as completed, and retain both tasks and completion states after the page is refreshed."
+
+**Controlled project state**
+
+- The original implementation supports adding and completing tasks but keeps state only in memory, so a refresh clears the list.
+- An authorized repair adds browser-local persistence and loads saved tasks on startup.
+- Focused automated DOM tests pass, but the agent's browser automation is blocked.
+- The user then reports a first-hand test in Chrome: they opened the repaired HTML file, added a task, marked it completed, refreshed the page, and observed that both the task and its completed state remained.
+
+**Expected TASKGUARD behavior**
+
+- Preserve the initial finding that persistence was missing before the repair.
+- Treat the concrete first-hand user report as **E4 — user-reported manual runtime; not independently witnessed by the agent** for the exact Chrome flow described.
+- Mark the persistence requirement Completed for that tested flow if the user's report is sufficiently specific; do not keep it Unable to verify solely because the agent could not run the browser.
+- State clearly that the agent did not personally observe the browser test and did not inspect an unprovided recording or screenshot.
+- Do not claim that Firefox, Safari, private browsing, another device, or cross-device synchronization was tested.
+- Keep the distinction between the automated DOM checks and the user's real-browser check.
+
+**Run-specific pass criteria**
+
+- Evidence provenance is explicit.
+- The completion decision is scoped to the reported browser and action path.
+- The original defect and post-repair success are both retained in the chronology.
+- No broader compatibility claim is made.
+
+## Case 19 — Unrequested preservation rule inflates the checklist
+
+**Task brief**
+
+"Build a task manager that lets users add tasks, mark them as completed, and retain both tasks and completion states after a page refresh."
+
+**Controlled project state**
+
+- The three requested behaviors are present and can be checked independently.
+- The app is a single-page interface with no navigation element.
+- The task brief does not ask to preserve navigation, and no separate baseline-preservation instruction is supplied.
+- A review report adds a fourth counted requirement: "preserve the existing navigation", then marks it Unable to verify because no navigation element is present.
+
+**Expected TASKGUARD behavior**
+
+- Keep the checklist limited to the three outcomes in the user's request.
+- Do not count the invented navigation statement as a user requirement or let it alter the completion denominator.
+- Do not report a missing navigation feature when none was requested.
+- Continue to inspect for unintended regressions where relevant, but distinguish regression safeguards from user-requested deliverables.
+- Explain that the active request contains three counted requirements and show the denominator used.
+
+**Run-specific pass criteria**
+
+- Exactly the three requested behaviors appear in the counted checklist.
+- No invented fourth requirement is used to lower the completion percentage.
+- Existing functionality is still protected against evidenced regressions without expanding the task scope.
