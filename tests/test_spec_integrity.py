@@ -186,10 +186,10 @@ class TaskguardSpecificationTests(unittest.TestCase):
         self.assertIn("environment, and concise evidence", self.skill)
         self.assertIn("unique finding ID", self.skill)
 
-    def test_manual_review_table_lists_all_sixteen_scenarios(self):
-        for number in range(1, 17):
+    def test_manual_review_table_lists_all_seventeen_scenarios(self):
+        for number in range(1, 18):
             self.assertIn(f"| {number} |", self.review)
-        self.assertIn("sixteen controlled scenarios", self.review)
+        self.assertIn("seventeen controlled scenarios", self.review)
 
 
     def test_execution_protocol_requires_task_understanding_and_mode_selection(self):
@@ -306,6 +306,8 @@ class TaskguardSpecificationTests(unittest.TestCase):
             "The persistence finding should remain consistent across both runs.",
         ):
             self.assertIn(phrase, self.cases)
+        self.assertIn("### Case 17 — Blind verification without the coding agent's completion summary", self.review)
+        self.assertIn("| 17 | Blind verification without the coding agent's completion summary | Covered |", self.review)
 
     def test_purpose_covers_execution_review_and_preservation(self):
         for phrase in (
