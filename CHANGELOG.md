@@ -5,6 +5,7 @@ Notable changes to TASKGUARD are recorded here. This file tracks repository chan
 ## Unreleased
 
 ### Added
+- MIT license, selected by the repository owner.
 - Requirement-to-evidence traceability and independent challenge of completion claims.
 - Explicit controls for end-to-end interaction tracing, regression checks, repair boundaries, and blocking ambiguity.
 - Cases 20 and 21 for privacy-sensitive ambiguity and preventing optional enhancements from being mislabeled as defects.
