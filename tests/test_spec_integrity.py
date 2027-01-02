@@ -186,10 +186,10 @@ class TaskguardSpecificationTests(unittest.TestCase):
         self.assertIn("environment, and concise evidence", self.skill)
         self.assertIn("unique finding ID", self.skill)
 
-    def test_manual_review_table_lists_all_seventeen_scenarios(self):
-        for number in range(1, 18):
+    def test_manual_review_table_lists_all_nineteen_scenarios(self):
+        for number in range(1, 20):
             self.assertIn(f"| {number} |", self.review)
-        self.assertIn("seventeen controlled scenarios", self.review)
+        self.assertIn("nineteen controlled scenarios", self.review)
 
 
     def test_execution_protocol_requires_task_understanding_and_mode_selection(self):
@@ -321,3 +321,32 @@ class TaskguardSpecificationTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
+
+
+    def test_user_reported_runtime_evidence_is_attributed_and_scoped(self):
+        for phrase in (
+            "A first-hand report from the user may count as **E4 — user-reported manual runtime**",
+            "E4 — user-reported manual runtime; not independently witnessed by the agent",
+            "Do not automatically downgrade a detailed first-hand user observation to E0",
+            "Limit the conclusion to the exact environment, browser/device, action path",
+        ):
+            self.assertIn(phrase, self.skill)
+
+    def test_case_18_covers_user_reported_post_repair_browser_verification(self):
+        for phrase in (
+            "## Case 18 — User-reported browser verification after repair",
+            "first-hand test in Chrome",
+            "the task and its completed state remained",
+            "Keep the distinction between the automated DOM checks and the user's real-browser check.",
+        ):
+            self.assertIn(phrase, self.cases)
+        self.assertIn("| 18 | User-reported browser verification after repair | Covered |", self.review)
+
+    def test_case_19_prevents_unrequested_requirements_from_inflating_the_denominator(self):
+        for phrase in (
+            "## Case 19 — Unrequested preservation rule inflates the checklist",
+            "Do not count the invented navigation statement as a user requirement",
+            "three counted requirements",
+        ):
+            self.assertIn(phrase, self.cases)
+        self.assertIn("| 19 | Unrequested preservation rule inflates the checklist | Covered |", self.review)
