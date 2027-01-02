@@ -10,6 +10,7 @@ This roadmap separates work that can be completed in the repository from evidenc
 - [x] Repair-within-scope and post-repair verification rules.
 - [x] 21 controlled scenario specifications and specification-integrity CI.
 - [x] Claude plugin package structure and platform-specific installation guidance.
+- [x] MIT project license selected by the repository owner.
 - [x] Issue templates, security reporting guidance, contribution guide, changelog, and roadmap.
 
 ## Next: prove behavior
@@ -33,7 +34,7 @@ This roadmap separates work that can be completed in the repository from evidenc
 
 - [ ] Complete a minimum independent-agent evaluation set and publish its results.
 - [ ] Review security boundaries and the issue-reporting process.
-- [ ] Confirm the owner-selected license.
+- [x] Confirm the owner-selected license (MIT).
 - [ ] Create a versioned release only after the supported installation paths have been smoke-tested.
 - [ ] Publish a concise walkthrough with genuine, reproducible before/after evidence.
 
