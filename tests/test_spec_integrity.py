@@ -319,8 +319,7 @@ class TaskguardSpecificationTests(unittest.TestCase):
         ):
             self.assertIn(phrase, self.skill)
 
-if __name__ == "__main__":
-    unittest.main(verbosity=2)
+
 
 
     def test_user_reported_runtime_evidence_is_attributed_and_scoped(self):
@@ -350,3 +349,6 @@ if __name__ == "__main__":
         ):
             self.assertIn(phrase, self.cases)
         self.assertIn("| 19 | Unrequested preservation rule inflates the checklist | Covered |", self.review)
+
+if __name__ == "__main__":
+    unittest.main(verbosity=2)
