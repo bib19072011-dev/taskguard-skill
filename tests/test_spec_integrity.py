@@ -386,3 +386,11 @@ if __name__ == "__main__":
         ):
             self.assertIn(phrase, self.cases)
         self.assertIn("| 21 | Optional improvement is incorrectly reported as a defect | Covered |", self.review)
+
+
+    def test_manual_review_includes_walkthroughs_for_evidence_and_scope_cases(self):
+        for heading in (
+            "### Case 12 — Evidence level does not support the completion claim",
+            "### Case 13 — Optional improvements become unauthorized scope creep",
+        ):
+            self.assertIn(heading, self.review)
