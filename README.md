@@ -40,14 +40,73 @@ It also checks delivery requirement by requirement, identifies incomplete or sup
 
 ## Install
 
-TASKGUARD is distributed as an agent skill, not as a standalone application or command-line test runner.
+TASKGUARD is an Agent Skill. It is not a standalone application or test runner. Choose the installation method for your tool.
 
-1. Download or clone this repository.
-2. For a tool that imports one skill file, use the root-level `SKILL.md`. For a tool that installs skill folders, use the `taskguard/` folder containing `SKILL.md`.
-3. Confirm that the agent can read the skill instructions.
-4. Ask the agent to use the `taskguard` skill when reviewing or completing a task.
+### Codex CLI and IDE extension
 
-Skill-directory conventions differ between tools and versions. Follow the documentation for your agent if it uses a different skills location.
+The source skill folder is `taskguard/`. For a project-local installation, copy it into the current repository's `.agents/skills/` directory:
+
+```bash
+mkdir -p .agents/skills
+cp -R taskguard .agents/skills/taskguard
+```
+
+For a personal installation, use `~/.agents/skills/taskguard` instead of the project folder. On Windows PowerShell:
+
+```powershell
+New-Item -ItemType Directory -Force "$HOME/.agents/skills/taskguard"
+Copy-Item ".\\taskguard\\*" "$HOME/.agents/skills/taskguard" -Recurse -Force
+```
+
+Codex scans `.agents/skills` for repository skills. Restart Codex if a newly copied skill does not appear.
+
+### Claude Code as a standalone skill
+
+For a project-local skill, copy `taskguard/SKILL.md` to:
+
+```text
+.claude/skills/taskguard/SKILL.md
+```
+
+For a personal skill, use:
+
+```text
+~/.claude/skills/taskguard/SKILL.md
+```
+
+The repository also includes a Claude Code plugin layout at its root. To validate and load it for one session:
+
+```bash
+claude plugin validate .
+claude --plugin-dir .
+```
+
+For supported recent Claude Code versions, install the repository directly with:
+
+```text
+/plugin install bib19072011-dev/taskguard-skill
+```
+
+Direct installation from a Git address requires Claude Code v2.1.337 or later. After installation, invoke the skill as `/taskguard:taskguard`.
+
+### Claude.ai and Cowork plugin upload
+
+Use the repository as a plugin package, not as a single Markdown file. The package root must contain:
+
+```text
+.claude-plugin/plugin.json
+skills/taskguard/SKILL.md
+```
+
+The repository root now has this structure. When preparing a ZIP for plugin upload, make sure those paths are at the ZIP's top level—not hidden inside an extra `taskguard-skill-main/` folder. The plugin layout is included in the repository; account-side upload and activation still need a real account test.
+
+### ChatGPT desktop and other Agent Skills tools
+
+Use the standard skill folder `taskguard/` containing `SKILL.md`. Platform-specific discovery and import steps differ; see [COMPATIBILITY.md](COMPATIBILITY.md).
+
+## Quick start
+
+See [the quick-start example](examples/quick-start.md) for an illustrative task-manager scenario, expected evidence, and the difference between a completion claim and a verified result.
 
 ## Use it
 
@@ -100,22 +159,31 @@ TASKGUARD is an instruction-based skill. It guides an AI agent's review and repa
 
 ```text
 taskguard-skill/
-├── SKILL.md                 # Single-file skill import
+├── SKILL.md                         # Generated copy of the canonical skill
 ├── taskguard/
-│   └── SKILL.md             # Skill-folder import
+│   ├── SKILL.md                     # Canonical Agent Skill
+│   └── agents/openai.yaml           # Optional ChatGPT desktop metadata
+├── .claude-plugin/plugin.json       # Claude Code plugin manifest
+├── skills/taskguard/SKILL.md        # Skill bundled in the Claude plugin
+├── scripts/sync_skill.py            # Keeps generated copies identical
 ├── tests/
 │   ├── TEST_CASES.md
 │   ├── SELF_REVIEW.md
 │   └── test_spec_integrity.py
-└── .github/workflows/
-    └── taskguard-spec-checks.yml
+├── examples/quick-start.md
+├── COMPATIBILITY.md
+├── CONTRIBUTING.md
+├── SECURITY.md
+├── CHANGELOG.md
+├── ROADMAP.md
+└── REMAINING-ISSUES.md
 ```
 
-The root and nested SKILL.md files are kept identical and checked by the test suite.
+Edit only `taskguard/SKILL.md`, then run `python scripts/sync_skill.py` to update the root and Claude plugin copies. CI checks that all copies match.
 
 ## Contributing
 
-Suggestions, reproducible issues, and improvements to the skill instructions are welcome through GitHub Issues and Pull Requests. Please include the relevant scenario and evidence, and keep changes aligned with the project's strict scope-control principle.
+Suggestions, reproducible issues, and improvements are welcome through GitHub Issues and Pull Requests. Read [CONTRIBUTING.md](CONTRIBUTING.md) before submitting changes. Include the relevant scenario and evidence, and keep changes aligned with the project's strict scope-control principle.
 
 ## العربية
 
