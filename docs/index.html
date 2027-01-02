@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="TASKGUARD helps AI coding agents verify delivered work against the user's original request, repair authorized gaps, and show evidence.">
+  <title>TASKGUARD — Verify the work, not the claim</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #090b0f;
+      --panel: #11151b;
+      --panel-2: #151b23;
+      --text: #f3f5f7;
+      --muted: #a6b0bc;
+      --line: #28313d;
+      --accent: #a9d7ff;
+      --accent-ink: #07121e;
+      --good: #bce6cf;
+      --max: 1120px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background:
+        radial-gradient(ellipse at 80% -8%, rgba(80, 137, 190, .16), transparent 38rem),
+        radial-gradient(ellipse at -15% 35%, rgba(119, 150, 180, .08), transparent 34rem),
+        var(--bg);
+      color: var(--text);
+      font: 16px/1.65 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    a { color: inherit; }
+    a:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+    .skip { position: absolute; left: -9999px; top: 1rem; background: var(--accent); color: var(--accent-ink); padding: .6rem 1rem; border-radius: .5rem; z-index: 5; }
+    .skip:focus { left: 1rem; }
+    .wrap { width: min(var(--max), calc(100% - 2.5rem)); margin-inline: auto; }
+    header { border-bottom: 1px solid rgba(166,176,188,.14); }
+    .nav { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 1.25rem; }
+    .brand { display: inline-flex; align-items: center; gap: .75rem; text-decoration: none; font-weight: 800; letter-spacing: .14em; }
+    .mark { width: 34px; height: 34px; display: grid; place-items: center; border: 1px solid #526273; border-radius: 10px; color: var(--accent); background: #121b25; }
+    .nav-links { display: flex; flex-wrap: wrap; gap: 1.15rem; align-items: center; }
+    .nav-links a { color: var(--muted); font-size: .9rem; text-decoration: none; }
+    .nav-links a:hover { color: var(--text); }
+    main { overflow: hidden; }
+    .hero { padding: clamp(4.5rem, 10vw, 8rem) 0 4.5rem; }
+    .eyebrow { color: var(--accent); text-transform: uppercase; letter-spacing: .18em; font-size: .76rem; font-weight: 700; }
+    h1 { max-width: 850px; font-size: clamp(2.7rem, 7.6vw, 5.6rem); line-height: .99; letter-spacing: -.065em; margin: 1.2rem 0 1.35rem; }
+    .lead { max-width: 720px; color: var(--muted); font-size: clamp(1.05rem, 2vw, 1.25rem); }
+    .actions { display: flex; flex-wrap: wrap; gap: .8rem; margin-top: 2rem; }
+    .button { display: inline-flex; align-items: center; justify-content: center; border: 1px solid var(--line); border-radius: 999px; padding: .8rem 1.25rem; font-weight: 700; text-decoration: none; transition: transform .18s ease, border-color .18s ease; }
+    .button:hover { transform: translateY(-2px); border-color: #66809a; }
+    .button.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+    .proof-note { color: #8995a3; font-size: .82rem; margin-top: 1.15rem; }
+    .section { padding: 4.5rem 0; border-top: 1px solid rgba(166,176,188,.13); }
+    .section-head { max-width: 720px; margin-bottom: 2rem; }
+    h2 { font-size: clamp(1.8rem, 4vw, 2.7rem); letter-spacing: -.045em; line-height: 1.1; margin: .6rem 0; }
+    .section-head p, .muted { color: var(--muted); }
+    .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+    .card { border: 1px solid var(--line); border-radius: 18px; padding: 1.35rem; background: linear-gradient(145deg, rgba(23,30,40,.9), rgba(13,17,23,.95)); }
+    .card .num { display: inline-grid; place-items: center; width: 2rem; height: 2rem; border: 1px solid #526273; border-radius: 9px; color: var(--accent); font-size: .82rem; font-weight: 800; }
+    h3 { margin: .9rem 0 .35rem; font-size: 1.08rem; }
+    .card p { color: var(--muted); margin: 0; font-size: .94rem; }
+    .flow { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: .7rem; align-items: stretch; }
+    .step { padding: 1rem; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; min-height: 130px; }
+    .step strong { display: block; margin-bottom: .35rem; }
+    .step span { color: var(--muted); font-size: .88rem; }
+    .callout { margin-top: 1rem; border-left: 3px solid #7699b9; padding: .75rem 1rem; color: var(--muted); background: rgba(17,21,27,.7); border-radius: 0 10px 10px 0; font-size: .9rem; }
+    .install { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    pre { white-space: pre-wrap; overflow-wrap: anywhere; margin: .85rem 0 0; padding: 1rem; border-radius: 12px; border: 1px solid var(--line); background: #080b10; color: #d7e5f2; font: .86rem/1.65 ui-monospace, SFMono-Regular, Consolas, monospace; }
+    .pill { display: inline-block; color: var(--good); border: 1px solid rgba(188,230,207,.3); background: rgba(188,230,207,.07); border-radius: 999px; padding: .22rem .65rem; font-size: .76rem; }
+    .arabic { direction: rtl; text-align: right; }
+    .arabic .callout { border-left: 0; border-right: 3px solid #7699b9; border-radius: 10px 0 0 10px; }
+    footer { border-top: 1px solid rgba(166,176,188,.13); padding: 2rem 0 3rem; color: var(--muted); font-size: .88rem; }
+    footer .foot { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+    @media (max-width: 800px) { .grid { grid-template-columns: 1fr 1fr; } .flow { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 560px) { .wrap { width: min(100% - 1.5rem, var(--max)); } .nav { align-items: flex-start; padding: 1rem 0; flex-direction: column; } .grid, .install, .flow { grid-template-columns: 1fr; } .hero { padding-top: 4rem; } .step { min-height: unset; } }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .button { transition: none; } .button:hover { transform: none; } }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="#" aria-label="TASKGUARD home"><span class="mark" aria-hidden="true">T</span><span>TASKGUARD</span></a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="#how">How it works</a>
+        <a href="#install">Install</a>
+        <a href="#limits">Evidence</a>
+        <a href="#arabic">العربية</a>
+        <a href="https://github.com/bib19072011-dev/taskguard-skill">GitHub ↗</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <section class="hero wrap">
+      <div class="eyebrow">An AI coding-agent skill</div>
+      <h1>Verify the work.<br>Not the claim.</h1>
+      <p class="lead">TASKGUARD compares what an AI coding agent delivered with what the user originally asked for. It checks every requirement, identifies missing or superficial work, and guides authorized repairs without expanding the task.</p>
+      <div class="actions">
+        <a class="button primary" href="https://github.com/bib19072011-dev/taskguard-skill">Explore the repository</a>
+        <a class="button" href="https://github.com/bib19072011-dev/taskguard-skill/blob/main/taskguard/SKILL.md">Read the skill</a>
+      </div>
+      <p class="proof-note">A skill for disciplined implementation and verification — not a standalone test runner or a guarantee of defect-free software.</p>
+    </section>
+
+    <section class="section" id="how">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="eyebrow">The method</div>
+          <h2>From original request to verified delivery.</h2>
+          <p>Each requirement gets its own acceptance criteria, implementation trace, verification method, evidence, and status.</p>
+        </div>
+        <div class="flow" aria-label="TASKGUARD process overview">
+          <div class="step"><strong>01 · Understand</strong><span>Preserve the original request, constraints, and exclusions.</span></div>
+          <div class="step"><strong>02 · Inspect</strong><span>Examine the existing project and plan the smallest complete change.</span></div>
+          <div class="step"><strong>03 · Implement</strong><span>Build the requested behavior without unrelated additions.</span></div>
+          <div class="step"><strong>04 · Verify</strong><span>Check each requirement against real evidence and observable behavior.</span></div>
+          <div class="step"><strong>05 · Repair</strong><span>Fix authorized gaps, rerun checks, and review the final diff.</span></div>
+        </div>
+        <div class="callout">Conceptual workflow overview. It explains the documented method; it is not presented as a screenshot or proof of an independent AI-agent run.</div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="eyebrow">What it looks for</div>
+          <h2>Completion means more than code existing.</h2>
+          <p>TASKGUARD focuses on requested outcomes and how they behave, not just whether a file or button appears in the project.</p>
+        </div>
+        <div class="grid">
+          <article class="card"><span class="num">A</span><h3>Missing requirements</h3><p>Finds requested functions that are absent, incomplete, or only partly implemented.</p></article>
+          <article class="card"><span class="num">B</span><h3>Dead interactions</h3><p>Traces controls through handlers, state, APIs, persistence, navigation, and feedback.</p></article>
+          <article class="card"><span class="num">C</span><h3>False success</h3><p>Challenges completion claims, placeholder data, decorative controls, and unsupported evidence.</p></article>
+          <article class="card"><span class="num">D</span><h3>Regressions</h3><p>Checks that repairs do not silently break nearby features or existing behavior.</p></article>
+          <article class="card"><span class="num">E</span><h3>Visual quality</h3><p>Reviews rendered screens when browser evidence exists; source code alone cannot prove the UI looks or works correctly.</p></article>
+          <article class="card"><span class="num">F</span><h3>Scope discipline</h3><p>Keeps optional ideas separate and does not turn the user's request into an unrelated redesign.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="install">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="eyebrow">Get started</div>
+          <h2>Install TASKGUARD where you code.</h2>
+          <p>Choose the skill format that matches your coding agent. Follow the repository guide for platform-specific details.</p>
+        </div>
+        <div class="install">
+          <article class="card">
+            <span class="pill">Codex</span>
+            <h3>Repository-local skill</h3>
+            <pre>mkdir -p .agents/skills
+cp -R taskguard .agents/skills/taskguard</pre>
+          </article>
+          <article class="card">
+            <span class="pill">Claude Code</span>
+            <h3>Standalone skill</h3>
+            <pre>.claude/skills/taskguard/SKILL.md</pre>
+          </article>
+        </div>
+        <p class="muted">The repository also contains a Claude Code plugin package. See the <a href="https://github.com/bib19072011-dev/taskguard-skill/blob/main/README.md">full installation guide</a> and <a href="https://github.com/bib19072011-dev/taskguard-skill/blob/main/COMPATIBILITY.md">compatibility notes</a>. Platform activation must be tested separately.</p>
+      </div>
+    </section>
+
+    <section class="section" id="limits">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="eyebrow">Evidence first</div>
+          <h2>Clear statuses. Honest limits.</h2>
+          <p>Every original requirement is classified independently.</p>
+        </div>
+        <div class="grid">
+          <article class="card"><span class="pill">Completed</span><h3>Supported by evidence</h3><p>The requested outcome is demonstrated with evidence strong enough for that requirement.</p></article>
+          <article class="card"><span class="pill">Partially completed</span><h3>Some work remains</h3><p>At least one requested part is still missing or incomplete.</p></article>
+          <article class="card"><span class="pill">Unable to verify</span><h3>Evidence is insufficient</h3><p>The agent states what it could not test instead of guessing that it works.</p></article>
+        </div>
+        <div class="callout">TASKGUARD guides an AI agent. It does not itself execute tests, guarantee that every agent follows the instructions, or replace real runtime testing and specialist audits.</div>
+      </div>
+    </section>
+
+    <section class="section arabic" id="arabic" lang="ar">
+      <div class="wrap">
+        <div class="eyebrow">بالعربية</div>
+        <h2>تحقّق من العمل، لا من ادعاء اكتماله.</h2>
+        <p class="lead">TASKGUARD مهارة لوكلاء البرمجة بالذكاء الاصطناعي. تقارن طلب المستخدم الأصلي بالنتيجة الفعلية، وتفحص كل متطلب على حدة، وتكشف الوظائف الناقصة أو الشكلية، ثم توجّه الوكيل لإصلاح النواقص المسموح بها وإعادة الاختبار دون إضافة أمور لم يطلبها المستخدم.</p>
+        <div class="callout">المهارة لا تشغّل الاختبارات بنفسها ولا تضمن أن كل وكيل سينفّذ التعليمات بصورة صحيحة. يجب توضيح ما اختُبر فعليًا وما تعذّر التحقق منه.</div>
+        <div class="actions">
+          <a class="button primary" href="https://github.com/bib19072011-dev/taskguard-skill">افتح مستودع المشروع</a>
+          <a class="button" href="https://github.com/bib19072011-dev/taskguard-skill/blob/main/README.md">دليل الاستخدام والتثبيت</a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap foot">
+      <span>© 2027 TASKGUARD · MIT License</span>
+      <span>Built around scope, evidence, and honest verification.</span>
+      <a href="https://github.com/bib19072011-dev/taskguard-skill">Source on GitHub ↗</a>
+    </div>
+  </footer>
+</body>
+</html>
