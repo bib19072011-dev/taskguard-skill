@@ -5,6 +5,10 @@ Notable changes to TASKGUARD are recorded here. This file tracks repository chan
 ## Unreleased
 
 ### Added
+- MIT license, selected by the repository owner.
+- A bilingual responsive project page and a GitHub Pages deployment workflow (activation in repository settings remains pending).
+- A documented issue-triage routine with a weekly review cadence and a non-guaranteed 7-day acknowledgement target.
+- Focused GitHub repository topic suggestions (actual repository metadata update remains pending).
 - Requirement-to-evidence traceability and independent challenge of completion claims.
 - Explicit controls for end-to-end interaction tracing, regression checks, repair boundaries, and blocking ambiguity.
 - Cases 20 and 21 for privacy-sensitive ambiguity and preventing optional enhancements from being mislabeled as defects.
@@ -20,4 +24,6 @@ Notable changes to TASKGUARD are recorded here. This file tracks repository chan
 
 ### Limitations
 - No cross-agent behavioral benchmark is claimed.
+- The GitHub Pages site has not yet been enabled or verified as publicly deployed.
+- No actual independent-agent benchmark or genuine run screenshot is claimed.
 - No tagged stable release is declared by this changelog.

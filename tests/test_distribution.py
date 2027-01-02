@@ -77,15 +77,45 @@ class DistributionTests(unittest.TestCase):
 
     def test_project_maintenance_documents_exist(self):
         for relative in (
+            "LICENSE",
             "CONTRIBUTING.md",
             "SECURITY.md",
             "CHANGELOG.md",
             "ROADMAP.md",
             "REMAINING-ISSUES.md",
             "examples/quick-start.md",
+            "ISSUE-TRIAGE.md",
+            "docs/index.html",
+            "docs/REPOSITORY-TOPICS.md",
+            ".github/workflows/pages.yml",
         ):
             with self.subTest(path=relative):
                 self.assertTrue((ROOT / relative).is_file())
+
+    def test_mit_license_is_present_and_linked_from_readme(self):
+        license_text = (ROOT / "LICENSE").read_text(encoding="utf-8")
+        readme = (ROOT / "README.md").read_text(encoding="utf-8")
+        self.assertIn("MIT License", license_text)
+        self.assertIn("Copyright (c) 2027 bib19072011-dev", license_text)
+        self.assertIn("THE SOFTWARE IS PROVIDED \"AS IS\"", license_text)
+        self.assertIn("[MIT License](LICENSE)", readme)
+
+    def test_project_page_and_deploy_workflow_exist(self):
+        page = (ROOT / "docs" / "index.html").read_text(encoding="utf-8")
+        workflow = (ROOT / ".github" / "workflows" / "pages.yml").read_text(encoding="utf-8")
+        self.assertIn("Verify the work.", page)
+        self.assertIn('lang="ar"', page)
+        self.assertIn("actions/upload-pages-artifact@v4", workflow)
+        self.assertIn("actions/deploy-pages@v4", workflow)
+        self.assertIn("pages: write", workflow)
+
+    def test_issue_triage_process_and_topics_are_documented(self):
+        triage = (ROOT / "ISSUE-TRIAGE.md").read_text(encoding="utf-8")
+        topics = (ROOT / "docs" / "REPOSITORY-TOPICS.md").read_text(encoding="utf-8")
+        self.assertIn("once a week", triage)
+        self.assertIn("7 calendar days", triage)
+        self.assertIn("agent-skills", topics)
+        self.assertIn("remains pending", topics)
 
     def test_issue_forms_capture_reproduction_and_evidence(self):
         bug = (ROOT / ".github" / "ISSUE_TEMPLATE" / "bug_report.yml").read_text(encoding="utf-8")
@@ -99,10 +129,9 @@ class DistributionTests(unittest.TestCase):
     def test_remaining_list_does_not_label_illustrative_example_as_agent_run(self):
         remaining = (ROOT / "REMAINING-ISSUES.md").read_text(encoding="utf-8")
         example = (ROOT / "examples" / "quick-start.md").read_text(encoding="utf-8")
-        self.assertIn("only work that is still open", remaining)
+        self.assertIn("work that is still open after the repository changes", remaining)
         self.assertIn("illustrative, not a real external evaluation", remaining)
         self.assertIn("illustrative controlled example", example)
-
 
     def test_update_troubleshooting_and_code_review_guidance_exist(self):
         readme = (ROOT / "README.md").read_text(encoding="utf-8")

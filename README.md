@@ -104,6 +104,10 @@ The repository root now has this structure. When preparing a ZIP for plugin uplo
 
 Use the standard skill folder `taskguard/` containing `SKILL.md`. Platform-specific discovery and import steps differ; see [COMPATIBILITY.md](COMPATIBILITY.md).
 
+## Project page
+
+A responsive English/Arabic project page is built in [docs/index.html](docs/index.html). A GitHub Pages deployment workflow is included at [pages.yml](.github/workflows/pages.yml). After this change is merged, open **Settings → Pages**, select **GitHub Actions** as the publishing source, then confirm a successful deployment before sharing the public URL. GitHub Pages has not been activated or verified yet.
+
 ## Quick start
 
 See [the quick-start example](examples/quick-start.md) for an illustrative task-manager scenario, expected evidence, and the difference between a completion claim and a verified result.
@@ -183,6 +187,7 @@ TASKGUARD is an instruction-based skill. It guides an AI agent's review and repa
 
 ```text
 taskguard-skill/
+├── LICENSE                           # MIT license
 ├── SKILL.md                         # Generated copy of the canonical skill
 ├── taskguard/
 │   ├── SKILL.md                     # Canonical Agent Skill
@@ -195,19 +200,29 @@ taskguard-skill/
 │   ├── SELF_REVIEW.md
 │   └── test_spec_integrity.py
 ├── examples/quick-start.md
+├── docs/index.html                 # Bilingual GitHub Pages project page
+├── docs/REPOSITORY-TOPICS.md       # Suggested repository metadata topics
+├── ISSUE-TRIAGE.md                 # Issue response and classification routine
 ├── COMPATIBILITY.md
 ├── CONTRIBUTING.md
 ├── SECURITY.md
 ├── CHANGELOG.md
 ├── ROADMAP.md
-└── REMAINING-ISSUES.md
+├── REMAINING-ISSUES.md
+└── .github/workflows/pages.yml     # GitHub Pages deployment
 ```
 
 Edit only `taskguard/SKILL.md`, then run `python scripts/sync_skill.py` to update the root and Claude plugin copies. CI checks that all copies match.
 
-## Contributing
+## Contributing and issue reports
 
 Suggestions, reproducible issues, and improvements are welcome through GitHub Issues and Pull Requests. Read [CONTRIBUTING.md](CONTRIBUTING.md) before submitting changes. Include the relevant scenario and evidence, and keep changes aligned with the project's strict scope-control principle.
+
+The lightweight response process is documented in [ISSUE-TRIAGE.md](ISSUE-TRIAGE.md). Repository topic suggestions are listed in [docs/REPOSITORY-TOPICS.md](docs/REPOSITORY-TOPICS.md); they still need to be applied in GitHub's repository settings.
+
+## License
+
+TASKGUARD is distributed under the [MIT License](LICENSE). The copyright notice in the license identifies the repository's GitHub account handle as the rights-holder label; change it if a different name should appear.
 
 ## العربية
 

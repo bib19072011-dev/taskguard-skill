@@ -10,6 +10,10 @@ Thank you for helping improve TASKGUARD. Contributions should strengthen its cen
 - Separate what you observed from what you infer.
 - Never include API keys, passwords, private user data, or unredacted logs.
 
+## Issue follow-up
+
+The initial maintainer should review open issues weekly when possible and aim to acknowledge actionable reports within 7 calendar days. This is a target, not a guaranteed response time. Use the classification, evidence, privacy, and response guidance in [ISSUE-TRIAGE.md](ISSUE-TRIAGE.md). Security reports must follow [SECURITY.md](SECURITY.md), not a public issue thread.
+
 ## Before opening a pull request
 
 1. Explain which existing requirement or scenario the change improves.
