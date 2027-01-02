@@ -312,6 +312,15 @@ Apply these rules:
 - When a check is blocked, record the attempted method, exact blocker, and the evidence still needed. Use **Unable to verify** where that missing evidence prevents a decision.
 - Never lower an acceptance criterion after a failed or unavailable check merely to obtain a passing status or higher completion percentage.
 
+**User-provided manual test results**
+
+- A first-hand report from the user may count as **E4 — user-reported manual runtime** when it describes an actual running target environment, the concrete action sequence, and the observed result relevant to a requirement.
+- Preserve provenance explicitly, for example: **E4 — user-reported manual runtime; not independently witnessed by the agent**. Do not imply that the agent personally ran the test or inspected screenshots, recordings, or logs that were not supplied.
+- Do not automatically downgrade a detailed first-hand user observation to E0 merely because the agent did not witness it. Conversely, vague statements such as "it works now", generic summaries, predictions, or second-hand claims remain E0 unless supported by sufficient reproducible evidence.
+- Limit the conclusion to the exact environment, browser/device, action path, and result the user described. Do not generalize to untested browsers, devices, sessions, or related features.
+- When a user reports a successful test after a repair, preserve the chronology: record the initial failure, the repair, and the new user-reported result. Do not erase the original finding or attribute the post-repair result to the unrepaired version.
+- If the report omits a detail essential to deciding the requirement, ask one focused question or keep that requirement **Unable to verify**; do not fill the gap by assumption.
+
 ### Finding quality and repair prioritization
 
 For each confirmed defect, record a concise finding with:

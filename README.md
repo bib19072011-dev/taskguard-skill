@@ -76,7 +76,7 @@ The phrase 'not AI-looking' is interpreted as a request for a distinctive, caref
 
 ## Evidence and scope discipline
 
-TASKGUARD distinguishes source presence, static inspection, executed automated checks, observed runtime behavior, and live external verification. Evidence is recorded at the requirement level, so a passing unit test or screenshot is never used to prove an unrelated behavior. Confirmed findings include reproducible evidence where possible. Optional recommendations stay separate from required repairs and do not affect completion percentages.
+TASKGUARD distinguishes source presence, static inspection, executed automated checks, observed runtime behavior, and live external verification. A detailed first-hand manual test result reported by the user may be recorded as user-reported E4 evidence, with its provenance stated clearly; it must not be presented as a test personally performed by the agent. Conclusions stay limited to the exact browser/device and flow described. Evidence is recorded at the requirement level, so a passing unit test or screenshot is never used to prove an unrelated behavior. Confirmed findings include reproducible evidence where possible. Optional recommendations stay separate from required repairs and do not affect completion percentages.
 
 ## Reporting standard
 
