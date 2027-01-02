@@ -104,5 +104,20 @@ class DistributionTests(unittest.TestCase):
         self.assertIn("illustrative controlled example", example)
 
 
+    def test_update_troubleshooting_and_code_review_guidance_exist(self):
+        readme = (ROOT / "README.md").read_text(encoding="utf-8")
+        compatibility = (ROOT / "COMPATIBILITY.md").read_text(encoding="utf-8")
+        for phrase in (
+            "## Update TASKGUARD",
+            "## Troubleshooting installation",
+            "## How TASKGUARD differs from an ordinary code review",
+            "claude plugin update <plugin>@<marketplace>",
+            "git pull",
+        ):
+            self.assertIn(phrase, readme)
+        for phrase in ("## Updating an installation", "## Troubleshooting", "Claude Code v2.1.339"):
+            self.assertIn(phrase, compatibility)
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

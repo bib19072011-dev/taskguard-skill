@@ -108,6 +108,30 @@ Use the standard skill folder `taskguard/` containing `SKILL.md`. Platform-speci
 
 See [the quick-start example](examples/quick-start.md) for an illustrative task-manager scenario, expected evidence, and the difference between a completion claim and a verified result.
 
+## Update TASKGUARD
+
+- **Installed from a Git clone:** open the repository folder and run `git pull`. If you copied the skill into another project, copy the updated `taskguard/` folder again.
+- **Codex / standalone skill folder:** replace the installed skill folder with the latest `taskguard/` folder, then start a new Codex session so it discovers the updated instructions.
+- **Claude Code standalone skill:** replace `.claude/skills/taskguard/SKILL.md` with the latest `taskguard/SKILL.md`, then start a new session.
+- **Claude Code plugin from a marketplace:** use the Installed tab in `/plugin` and choose **Update now**, or run `claude plugin update <plugin>@<marketplace>` with the exact plugin and marketplace shown in the Installed tab. Marketplace auto-update depends on that marketplace's settings.
+- **Claude Code local development:** pull or copy the changes, then restart the session launched with `claude --plugin-dir .`.
+
+After updating the canonical file in this repository, run `python scripts/sync_skill.py` to refresh the generated copies and `python scripts/sync_skill.py --check` to verify them.
+
+## Troubleshooting installation
+
+- **Codex does not discover TASKGUARD:** confirm the file is at `.agents/skills/taskguard/SKILL.md` for a repository-local install or `~/.agents/skills/taskguard/SKILL.md` for a personal install, then restart the Codex session.
+- **Claude Code says the plugin manifest is missing:** install the repository as a plugin package, not as a single skill file. The ZIP root must directly contain `.claude-plugin/plugin.json` and `skills/taskguard/SKILL.md`; do not leave an extra parent directory around them.
+- **The Claude plugin command is missing:** run `claude plugin validate .` from the repository root, check `claude plugin list`, inspect the Errors tab in `/plugin`, and run `/reload-plugins` after an update when requested.
+- **A skill loads but cannot verify browser behavior:** check whether the selected agent has browser/runtime tools. Without them, the correct report is **Unable to verify**, not a claim that the UI works.
+- **A platform's import instructions have changed:** use the current official platform documentation linked in [COMPATIBILITY.md](COMPATIBILITY.md), and report the tested platform version when opening an issue.
+
+## How TASKGUARD differs from an ordinary code review
+
+A conventional code review often focuses on code quality, maintainability, and implementation risks. TASKGUARD starts with the **user's original request** and checks each requested outcome against the actual result. It also tracks the evidence level, distinguishes runtime proof from source inspection, checks whether authorized repairs stay within scope, and repeats relevant checks after repairs.
+
+TASKGUARD does not replace code review, specialist audits, or real runtime testing. It adds a request-to-result verification process that can be used alongside them.
+
 ## Use it
 
 Use TASKGUARD from the beginning when you want the agent to implement a task, not only after the code is written. For example:

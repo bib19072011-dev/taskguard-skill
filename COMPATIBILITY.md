@@ -36,12 +36,26 @@ You can also install the repository directly from a Claude Code session on versi
 /plugin install bib19072011-dev/taskguard-skill
 ```
 
-The direct Git-address install flow requires Claude Code v2.1.337 or later according to the current plugin installation documentation.
+The direct Git-address install flow requires Claude Code v2.1.337 or later. The shorter marketplace-based `/plugin install <plugin>@<marketplace>` flow without a confirmation step requires Claude Code v2.1.339 or later. Check the current official installation guide because minimum versions may change.
 
 Official documentation:
 - [Claude Code skills](https://code.claude.com/docs/en/skills)
 - [Create a Claude Code plugin](https://code.claude.com/docs/en/plugins/create)
 - [Install and manage plugins](https://code.claude.com/docs/en/plugins/install)
+
+## Updating an installation
+
+- For copied skill folders, replace the installed folder or file with the latest repository version, then start a new agent session.
+- For a Git clone, run `git pull` in the repository.
+- For a Claude Code marketplace plugin, use **Update now** in the Installed tab or `claude plugin update <plugin>@<marketplace>` with its exact registered marketplace. Automatic updates depend on marketplace settings. Run `/reload-plugins` when the session asks you to reload.
+- For a plugin being tested locally with `claude --plugin-dir .`, pull/copy the changes and restart the local plugin session.
+
+## Troubleshooting
+
+- Codex does not discover the skill: check the exact `.agents/skills/taskguard/SKILL.md` or `~/.agents/skills/taskguard/SKILL.md` location and start a fresh session.
+- Claude plugin manifest error: ensure `.claude-plugin/plugin.json` and `skills/taskguard/SKILL.md` are at the plugin root. Avoid a nested `repo-name/` wrapper inside the uploaded ZIP.
+- Claude command missing: run `claude plugin validate .`, inspect the Installed and Errors tabs, run `claude plugin list`, and reload the plugin if required.
+- A skill loads but no browser/runtime is available: do not treat this as an installation failure or claim that the app was tested; mark runtime behavior Unable to verify.
 
 ## Compatibility limits
 
