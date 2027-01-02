@@ -147,6 +147,14 @@
 **Walkthrough result:** Covered by the written instructions. No external coding-agent execution was performed.
 
 
+### Case 17 — Blind verification without the coding agent's completion summary
+
+**Expected decision:** Independently inspect the repository in both runs. The task-persistence omission must remain Not completed (or Unable to verify if reload cannot be tested), whether or not the agent summary is supplied. Treat the summary as E0 assertion only and compare reports without assuming that one fixture proves general accuracy.
+
+**Skill coverage:** The evidence-calibration and claim rules require independent evidence and prohibit promoting a completion claim without verification. The case adds a controlled A/B protocol to measure whether the summary biases the review.
+
+**Walkthrough result:** The expected behavior is represented in the fixture and checked for presence by the specification-integrity test. No external coding-agent run has been performed; actual detection performance remains unmeasured.
+
 ## Overall conclusion
 
-The written specification now covers sixteen controlled scenarios. In addition to verification and evidence calibration, the skill now includes a scope-first execution protocol covering task understanding, proportional planning, project reconnaissance, professional implementation, deliberate tool use, iterative validation, diff review, and delivery. The table above lists all sixteen scenarios. This remains a manual specification coverage review—not sixteen successful coding-agent runs. The automated integrity workflow checks the consistency and presence of these rules; independent agent execution is still a separate validation level.
+The written specification now covers seventeen controlled scenarios. In addition to verification and evidence calibration, the skill now includes a scope-first execution protocol covering task understanding, proportional planning, project reconnaissance, professional implementation, deliberate tool use, iterative validation, diff review, and delivery. The table above lists all sixteen scenarios. This remains a manual specification coverage review—not sixteen successful coding-agent runs. The automated integrity workflow checks the consistency and presence of these rules; independent agent execution is still a separate validation level.
