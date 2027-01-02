@@ -1,0 +1,39 @@
+name: Feature request
+description: Suggest a focused improvement that preserves TASKGUARD's purpose
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        TASKGUARD stays focused on verifying implementation against the user's request. Explain how the proposal supports that purpose.
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem to solve
+      description: What concrete user or developer problem does this address?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed change
+      description: Describe the smallest useful change.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Scenario or evidence
+      description: Include a reproducible case, transcript excerpt, or reasoned example. Redact secrets and private data.
+    validations:
+      required: true
+  - type: checkboxes
+    id: scope
+    attributes:
+      label: Scope check
+      options:
+        - label: This supports TASKGUARD's original verification-and-scope purpose.
+          required: true
+        - label: This does not require TASKGUARD to claim capabilities it cannot verify.
+          required: true
