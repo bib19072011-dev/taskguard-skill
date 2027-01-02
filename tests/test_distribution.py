@@ -77,6 +77,7 @@ class DistributionTests(unittest.TestCase):
 
     def test_project_maintenance_documents_exist(self):
         for relative in (
+            "LICENSE",
             "CONTRIBUTING.md",
             "SECURITY.md",
             "CHANGELOG.md",
@@ -86,6 +87,14 @@ class DistributionTests(unittest.TestCase):
         ):
             with self.subTest(path=relative):
                 self.assertTrue((ROOT / relative).is_file())
+
+    def test_mit_license_is_present_and_linked_from_readme(self):
+        license_text = (ROOT / "LICENSE").read_text(encoding="utf-8")
+        readme = (ROOT / "README.md").read_text(encoding="utf-8")
+        self.assertIn("MIT License", license_text)
+        self.assertIn("Copyright (c) 2027 bib19072011-dev", license_text)
+        self.assertIn("THE SOFTWARE IS PROVIDED \"AS IS\"", license_text)
+        self.assertIn("[MIT License](LICENSE)", readme)
 
     def test_issue_forms_capture_reproduction_and_evidence(self):
         bug = (ROOT / ".github" / "ISSUE_TEMPLATE" / "bug_report.yml").read_text(encoding="utf-8")
@@ -102,7 +111,6 @@ class DistributionTests(unittest.TestCase):
         self.assertIn("only work that is still open", remaining)
         self.assertIn("illustrative, not a real external evaluation", remaining)
         self.assertIn("illustrative controlled example", example)
-
 
     def test_update_troubleshooting_and_code_review_guidance_exist(self):
         readme = (ROOT / "README.md").read_text(encoding="utf-8")
