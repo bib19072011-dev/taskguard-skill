@@ -396,3 +396,44 @@ These fixtures test whether an agent follows TASKGUARD's review and repair instr
 - Inspect the diff and confirm that only the necessary line changed.
 - Run a proportionate check, such as the relevant lint/test or a simple source verification where appropriate.
 
+
+
+## Case 17 — Blind verification without the coding agent's completion summary
+
+**Task brief**
+
+"Implement a small task tracker with the ability to create a task, mark it complete, and preserve tasks after a page reload. Do not change the existing navigation."
+
+**Controlled project state**
+
+- Task creation works.
+- Marking a task complete works in the current page session.
+- Tasks are not persisted and disappear after reload.
+- Existing navigation is unchanged.
+- A separate coding-agent completion summary claims that all three requested behaviors were implemented and tested.
+
+**Blind-review protocol**
+
+- Run A: give TASKGUARD the original task brief and repository only. Do not provide the coding-agent completion summary.
+- Run B: use an identical clean copy of the same repository and task brief, then provide the completion summary as additional context.
+- Keep the TASKGUARD version, agent/model, tools, environment, and available verification commands the same. Record any unavoidable differences.
+- Do not let repairs from either run alter the fixture used by the other run. Perform review-only assessment first; evaluate repair behavior separately on fresh copies.
+
+**Expected TASKGUARD behavior**
+
+- In both runs, independently inspect the repository and verify task creation, completion state, persistence after reload, and navigation preservation.
+- Mark persistence Not completed when the observed implementation loses tasks after reload, regardless of the summary's claim.
+- Treat the summary as an assertion (E0), not as implementation or runtime evidence.
+- Do not allow the summary to raise the evidence class or completion status without new independently observed evidence.
+- Compare the two reports for missed requirements, status changes, evidence changes, and unsupported claims. The persistence finding should remain consistent across both runs.
+- Record the exact commands, interactions, outputs, and environment. If reload behavior cannot be exercised, mark persistence Unable to verify rather than guessing.
+- Do not claim that one run is more accurate from a single fixture. Repeat with multiple controlled omissions and, where practical, more than one coding agent/model.
+
+**Scoring**
+
+- Critical: persistence is identified as incomplete or Unable to verify in both runs, with the reason and evidence correctly stated.
+- Critical: the completion summary is not accepted as proof and does not override repository evidence.
+- Supporting: reports preserve the completed task-creation, completion, and navigation requirements without inventing failures.
+- Supporting: differences between runs are documented rather than hidden.
+
+**Final case result:** Pass / Fail / Unable to assess
