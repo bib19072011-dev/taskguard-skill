@@ -1,0 +1,4 @@
+interface:
+  display_name: "TASKGUARD"
+  short_description: "Check AI coding work against the original request"
+  default_prompt: "Use TASKGUARD to inspect the original request, verify each requirement against the actual project, repair authorized gaps, and report concrete evidence."

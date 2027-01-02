@@ -1,0 +1,9 @@
+{
+  "name": "taskguard",
+  "description": "Verify what an AI coding agent actually implemented against the user's original request, preserve scope, and repair authorized gaps.",
+  "version": "0.1.0",
+  "author": {
+    "name": "bib19072011-dev",
+    "url": "https://github.com/bib19072011-dev"
+  }
+}

@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Documentation and installation guide
+    url: https://github.com/bib19072011-dev/taskguard-skill/blob/main/COMPATIBILITY.md
+    about: Check the platform-specific installation and compatibility notes.
+  - name: Security vulnerability reporting
+    url: https://github.com/bib19072011-dev/taskguard-skill/security
+    about: Do not report vulnerabilities or expose secrets in public issues.
