@@ -1,0 +1,104 @@
+from __future__ import annotations
+
+import json
+from pathlib import Path
+import subprocess
+import sys
+import unittest
+
+ROOT = Path(__file__).resolve().parents[1]
+CANONICAL = ROOT / "taskguard" / "SKILL.md"
+GENERATED = (
+    ROOT / "SKILL.md",
+    ROOT / "skills" / "taskguard" / "SKILL.md",
+)
+
+
+class DistributionTests(unittest.TestCase):
+    def test_generated_skill_copies_match_the_canonical_source(self):
+        source = CANONICAL.read_text(encoding="utf-8")
+        for path in GENERATED:
+            with self.subTest(path=str(path.relative_to(ROOT))):
+                self.assertTrue(path.is_file(), f"Missing generated copy: {path}")
+                self.assertEqual(source, path.read_text(encoding="utf-8"))
+
+    def test_sync_script_check_mode_passes(self):
+        result = subprocess.run(
+            [sys.executable, "scripts/sync_skill.py", "--check"],
+            cwd=ROOT,
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertIn("All generated TASKGUARD skill copies match", result.stdout)
+
+    def test_claude_plugin_manifest_is_valid_and_points_to_skill(self):
+        manifest_path = ROOT / ".claude-plugin" / "plugin.json"
+        manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+        self.assertEqual(manifest.get("name"), "taskguard")
+        self.assertTrue(manifest.get("description"))
+        self.assertRegex(manifest.get("version", ""), r"^\\d+\\.\\d+\\.\\d+$")
+        self.assertTrue((ROOT / "skills" / "taskguard" / "SKILL.md").is_file())
+
+    def test_openai_metadata_is_present_for_chatgpt_desktop(self):
+        metadata = (ROOT / "taskguard" / "agents" / "openai.yaml").read_text(encoding="utf-8")
+        for line in (
+            'display_name: "TASKGUARD"',
+            'short_description:',
+            'default_prompt:',
+        ):
+            self.assertIn(line, metadata)
+
+    def test_all_skill_entrypoints_have_valid_frontmatter(self):
+        for path in (CANONICAL, *GENERATED):
+            with self.subTest(path=str(path.relative_to(ROOT))):
+                content = path.read_text(encoding="utf-8")
+                self.assertTrue(content.startswith("---\\n"))
+                self.assertRegex(content, r"(?m)^name: taskguard$")
+                self.assertRegex(content, r"(?m)^description: .+$")
+                self.assertIn("\\n---\\n", content[:600])
+
+    def test_skill_file_stays_within_documented_claude_line_guidance(self):
+        content = CANONICAL.read_text(encoding="utf-8")
+        self.assertLess(len(content.splitlines()), 500)
+
+    def test_platform_install_documentation_covers_supported_locations(self):
+        readme = (ROOT / "README.md").read_text(encoding="utf-8")
+        compatibility = (ROOT / "COMPATIBILITY.md").read_text(encoding="utf-8")
+        for token in (".agents/skills", ".claude/skills", "claude --plugin-dir ."):
+            self.assertIn(token, readme)
+        for token in ("Codex CLI", "Claude Code", "Claude.ai / Cowork", "Not yet independently tested"):
+            self.assertIn(token, compatibility)
+
+    def test_project_maintenance_documents_exist(self):
+        for relative in (
+            "CONTRIBUTING.md",
+            "SECURITY.md",
+            "CHANGELOG.md",
+            "ROADMAP.md",
+            "REMAINING-ISSUES.md",
+            "examples/quick-start.md",
+        ):
+            with self.subTest(path=relative):
+                self.assertTrue((ROOT / relative).is_file())
+
+    def test_issue_forms_capture_reproduction_and_evidence(self):
+        bug = (ROOT / ".github" / "ISSUE_TEMPLATE" / "bug_report.yml").read_text(encoding="utf-8")
+        feature = (ROOT / ".github" / "ISSUE_TEMPLATE" / "feature_request.yml").read_text(encoding="utf-8")
+        config = (ROOT / ".github" / "ISSUE_TEMPLATE" / "config.yml").read_text(encoding="utf-8")
+        self.assertIn("Reproduction steps", bug)
+        self.assertIn("Observed result and evidence", bug)
+        self.assertIn("Scope check", feature)
+        self.assertIn("blank_issues_enabled: false", config)
+
+    def test_remaining_list_does_not_label_illustrative_example_as_agent_run(self):
+        remaining = (ROOT / "REMAINING-ISSUES.md").read_text(encoding="utf-8")
+        example = (ROOT / "examples" / "quick-start.md").read_text(encoding="utf-8")
+        self.assertIn("only work that is still open", remaining)
+        self.assertIn("illustrative, not a real external evaluation", remaining)
+        self.assertIn("illustrative controlled example", example)
+
+
+if __name__ == "__main__":
+    unittest.main(verbosity=2)
