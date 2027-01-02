@@ -1,0 +1,69 @@
+name: Bug report
+description: Report a reproducible TASKGUARD defect or installation problem
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Report observed behavior. Do not include secrets, credentials, private data, or unredacted logs.
+  - type: input
+    id: version
+    attributes:
+      label: TASKGUARD version or commit
+      placeholder: "Commit SHA, release tag, or repository revision"
+    validations:
+      required: true
+  - type: input
+    id: platform
+    attributes:
+      label: Platform and version
+      placeholder: "Codex CLI, Claude Code, Claude.ai, etc."
+    validations:
+      required: true
+  - type: input
+    id: agent
+    attributes:
+      label: Agent/model and version
+    validations:
+      required: false
+  - type: textarea
+    id: original_request
+    attributes:
+      label: Original task request
+      description: Include the relevant request or a redacted minimal version.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Reproduction steps
+      description: Exact steps, commands, or prompts needed to reproduce the issue.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected result
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Observed result and evidence
+      description: Separate what you observed from what you infer. Redact private data.
+    validations:
+      required: true
+  - type: dropdown
+    id: evidence
+    attributes:
+      label: Evidence type
+      options:
+        - Source inspection
+        - Static trace
+        - Automated check
+        - Runtime/browser observation
+        - Live external verification
+        - Not sure
+    validations:
+      required: true
