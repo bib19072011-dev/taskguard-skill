@@ -297,6 +297,16 @@ class TaskguardSpecificationTests(unittest.TestCase):
         self.assertIn("small tasks stay focused", readme.lower())
 
 
+    def test_blind_summary_independence_scenario_is_documented(self):
+        for phrase in (
+            "## Case 17 — Blind verification without the coding agent's completion summary",
+            "Run A: give TASKGUARD the original task brief and repository only.",
+            "Run B: use an identical clean copy",
+            "Treat the summary as an assertion (E0)",
+            "The persistence finding should remain consistent across both runs.",
+        ):
+            self.assertIn(phrase, self.cases)
+
     def test_purpose_covers_execution_review_and_preservation(self):
         for phrase in (
             "Protect the user's intent from the first implementation decision to final delivery",
