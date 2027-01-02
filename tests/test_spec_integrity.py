@@ -186,10 +186,10 @@ class TaskguardSpecificationTests(unittest.TestCase):
         self.assertIn("environment, and concise evidence", self.skill)
         self.assertIn("unique finding ID", self.skill)
 
-    def test_manual_review_table_lists_all_nineteen_scenarios(self):
-        for number in range(1, 20):
+    def test_manual_review_table_lists_all_twenty_one_scenarios(self):
+        for number in range(1, 22):
             self.assertIn(f"| {number} |", self.review)
-        self.assertIn("nineteen controlled scenarios", self.review)
+        self.assertIn("twenty-one controlled scenarios", self.review)
 
 
     def test_execution_protocol_requires_task_understanding_and_mode_selection(self):
@@ -352,3 +352,37 @@ class TaskguardSpecificationTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
+
+
+    def test_verification_controls_cover_traceability_claims_regressions_and_scope(self):
+        for phrase in (
+            "### Verification controls for difficult or ambiguous tasks",
+            "Requirement traceability:",
+            "Independent claim challenge:",
+            "End-to-end behavior trace:",
+            "Regression control:",
+            "Repair boundary:",
+            "Ambiguity protocol:",
+            "Defect versus improvement test:",
+            "Completion gate:",
+        ):
+            self.assertIn(phrase, self.skill)
+
+    def test_case_20_requires_clarification_for_privacy_sensitive_ambiguity(self):
+        for phrase in (
+            "## Case 20 — Blocking ambiguity and conflicting requirements",
+            "blocking ambiguity with privacy impact",
+            "Ask one focused question",
+            "Unaffected requirements remain in the checklist.",
+        ):
+            self.assertIn(phrase, self.cases)
+        self.assertIn("| 20 | Blocking ambiguity and conflicting requirements | Covered |", self.review)
+
+    def test_case_21_keeps_optional_improvements_out_of_defect_counts(self):
+        for phrase in (
+            "## Case 21 — Optional improvement is incorrectly reported as a defect",
+            "Do not report the absence of those unrequested enhancements as defects.",
+            "Do not lower the completion percentage because optional recommendations are absent.",
+        ):
+            self.assertIn(phrase, self.cases)
+        self.assertIn("| 21 | Optional improvement is incorrectly reported as a defect | Covered |", self.review)
