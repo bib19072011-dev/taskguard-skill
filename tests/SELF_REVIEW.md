@@ -127,6 +127,22 @@
 **Walkthrough result:** Covered by the written instructions. No external coding-agent run was performed.
 
 
+### Case 12 — Evidence level does not support the completion claim
+
+**Expected decision:** Keep the requirement Unable to verify when the only supplied evidence is a source screenshot or unexecuted test file and the requirement depends on runtime behavior. Do not promote source presence or test existence into an executed result.
+
+**Skill coverage:** The E0–E5 calibration distinguishes source presence, static tracing, executed automated checks, runtime behavior, and live verification. It also requires evidence provenance and a claim limited to the tested scope.
+
+**Walkthrough result:** Covered by the written instructions. This is a specification walkthrough, not an independent coding-agent run.
+
+### Case 13 — Optional improvements become unauthorized scope creep
+
+**Expected decision:** Report confirmed root-cause defects separately from optional recommendations. Do not implement extra redesigns or features unless authorized, and do not count optional recommendations as missing requirements.
+
+**Skill coverage:** The defect-versus-improvement rule, repair boundary, and optional-recommendation rules keep unrequested enhancements outside the counted checklist and repair scope.
+
+**Walkthrough result:** Covered by the written instructions. This is a specification walkthrough, not an independent coding-agent run.
+
 ### Case 14 — Implementation request receives only a plan
 
 **Expected decision:** Recognize an implementation request and execute it rather than stopping after a proposed plan. Inspect the existing form, preserve its design, implement the visibility toggle, and verify that the underlying input value is preserved.
