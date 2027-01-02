@@ -38,7 +38,9 @@ class DistributionTests(unittest.TestCase):
         manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
         self.assertEqual(manifest.get("name"), "taskguard")
         self.assertTrue(manifest.get("description"))
-        self.assertRegex(manifest.get("version", ""), r"^\\d+\\.\\d+\\.\\d+$")
+        version_parts = manifest.get("version", "").split(".")
+        self.assertEqual(len(version_parts), 3)
+        self.assertTrue(all(part.isdigit() for part in version_parts))
         self.assertTrue((ROOT / "skills" / "taskguard" / "SKILL.md").is_file())
 
     def test_openai_metadata_is_present_for_chatgpt_desktop(self):
@@ -54,10 +56,12 @@ class DistributionTests(unittest.TestCase):
         for path in (CANONICAL, *GENERATED):
             with self.subTest(path=str(path.relative_to(ROOT))):
                 content = path.read_text(encoding="utf-8")
-                self.assertTrue(content.startswith("---\\n"))
-                self.assertRegex(content, r"(?m)^name: taskguard$")
-                self.assertRegex(content, r"(?m)^description: .+$")
-                self.assertIn("\\n---\\n", content[:600])
+                lines = content.splitlines()
+                self.assertGreaterEqual(len(lines), 4)
+                self.assertEqual(lines[0], "---")
+                self.assertRegex(lines[1], r"^name:\s*taskguard$")
+                self.assertTrue(lines[2].startswith("description: "))
+                self.assertEqual(lines[3], "---")
 
     def test_skill_file_stays_within_documented_claude_line_guidance(self):
         content = CANONICAL.read_text(encoding="utf-8")
