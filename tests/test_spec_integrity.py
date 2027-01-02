@@ -350,8 +350,6 @@ class TaskguardSpecificationTests(unittest.TestCase):
             self.assertIn(phrase, self.cases)
         self.assertIn("| 19 | Unrequested preservation rule inflates the checklist | Covered |", self.review)
 
-if __name__ == "__main__":
-    unittest.main(verbosity=2)
 
 
     def test_verification_controls_cover_traceability_claims_regressions_and_scope(self):
@@ -394,3 +392,6 @@ if __name__ == "__main__":
             "### Case 13 — Optional improvements become unauthorized scope creep",
         ):
             self.assertIn(heading, self.review)
+
+if __name__ == "__main__":
+    unittest.main(verbosity=2)
