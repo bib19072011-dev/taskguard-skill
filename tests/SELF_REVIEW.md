@@ -2,7 +2,7 @@
 
 ## Review type and limits
 
-**Review type:** Manual specification walkthrough by ChatGPT against the current `taskguard/SKILL.md` and the seventeen controlled scenarios in `tests/TEST_CASES.md`.
+**Review type:** Manual specification walkthrough by ChatGPT against the current `taskguard/SKILL.md` and the nineteen controlled scenarios in `tests/TEST_CASES.md`.
 
 **This is not an independent coding-agent run.** No Codex or other external coding-agent execution endpoint was available in the connected tools for this review. The results below show that the written skill contains instructions for the expected decisions; they do not prove that another agent will follow them correctly.
 
@@ -29,6 +29,8 @@
 | 15 | Failed check is hidden instead of diagnosed | Covered | Diagnose failures, preserve assertions, repair and rerun |
 | 16 | Simple task is over-engineered | Covered | Focused execution level and smallest complete change |
 | 17 | Blind verification without the coding agent's completion summary | Covered | Evidence calibration; completion summaries remain E0 assertions |
+| 18 | User-reported browser verification after repair | Covered | User-reported E4 provenance and exact-scope limits |
+| 19 | Unrequested preservation rule inflates the checklist | Covered | Requirement-source discipline and denominator integrity |
 
 ## Case-by-case walkthrough
 
@@ -156,6 +158,27 @@
 
 **Walkthrough result:** The expected behavior is represented in the fixture and checked for presence by the specification-integrity test. No external coding-agent run has been performed; actual detection performance remains unmeasured.
 
-## Overall conclusion
+## Baseline conclusion for cases 1–17
 
-The written specification now covers seventeen controlled scenarios. In addition to verification and evidence calibration, the skill now includes a scope-first execution protocol covering task understanding, proportional planning, project reconnaissance, professional implementation, deliberate tool use, iterative validation, diff review, and delivery. The table above lists all seventeen scenarios. This remains a manual specification coverage review—not seventeen successful coding-agent runs. The automated integrity workflow checks the consistency and presence of these rules; independent agent execution is still a separate validation level.
+The original walkthrough covered seventeen controlled scenarios. It was a manual specification review, not seventeen successful coding-agent runs. The automated integrity workflow checks the consistency and presence of written rules; independent agent execution remains a separate validation level.
+
+
+### Case 18 — User-reported browser verification after repair
+
+**Expected decision:** Accept a concrete first-hand user report of the real browser flow as user-reported E4 evidence, preserve the source of the observation, and limit the conclusion to the described environment and actions. Do not claim the agent personally ran or witnessed the check. Keep the pre-repair failure in the chronology.
+
+**Skill coverage:** The User-provided manual test results rules distinguish detailed first-hand user observations from unsupported E0 claims, require provenance, and prohibit generalizing to untested browsers or devices.
+
+**Walkthrough result:** Covered by the written instructions. This walkthrough assesses the specification only; no external coding-agent run was performed.
+
+### Case 19 — Unrequested preservation rule inflates the checklist
+
+**Expected decision:** Count only the three requested task-manager behaviors. Do not turn an unrequested navigation-preservation statement into a fourth counted requirement merely because the report author added it. Continue to protect existing behavior from evidenced regressions without inventing a new deliverable.
+
+**Skill coverage:** The active-request and stable-checklist rules require each counted item to be traceable to the user's instructions, while the scope boundaries distinguish requirements from regression safeguards.
+
+**Walkthrough result:** Covered by the written instructions. This walkthrough assesses the specification only; no external coding-agent run was performed.
+
+## Updated overall conclusion
+
+The written specification now covers nineteen controlled scenarios. Cases 18 and 19 add explicit coverage for user-reported post-repair browser evidence and for preventing invented requirements from inflating completion calculations. This remains a manual specification coverage review, not nineteen successful external coding-agent runs. The automated integrity workflow checks the consistency and presence of these rules; independent agent execution remains a separate validation level.
