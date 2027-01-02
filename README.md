@@ -19,6 +19,8 @@ It also checks delivery requirement by requirement, identifies incomplete or sup
 - Reviews the final diff and actual deliverables to prevent accidental changes and unfinished work.
 - Breaks the original request into independently verifiable requirements.
 - Defines observable acceptance criteria for each requirement.
+- Maintains a trace from each user requirement to its acceptance criteria, implementation path, verification method, and observed result.
+- Challenges completion claims independently, checks relevant end-to-end behavior, and compares repairs against the intended scope.
 - Inspects actual files, behavior, dependencies, and affected paths.
 - Detects regressions, broken integrations, hidden defects, and silent omissions.
 - Checks relevant normal, boundary, invalid, loading, and failure cases.
@@ -30,6 +32,7 @@ It also checks delivery requirement by requirement, identifies incomplete or sup
 - Gives an evidence-based readiness decision and clearly labels runtime or visual checks that could not be verified.
 - Calibrates evidence from source presence through static tracing, executed tests, observed runtime behavior, and live external verification.
 - Reports reproducible root-cause findings, separates confirmed defects from unverified risks, and keeps optional recommendations out of the repair scope.
+- Distinguishes blocking ambiguity from reversible assumptions and asks for clarification before consequential privacy, security, or irreversible choices.
 - Reviews relevant code quality, performance, basic security, and compatibility risks.
 - Calculates a conservative completion percentage from completed atomic requirements.
 - Reports evidence, separates confirmed defects from unverified risks, and prioritizes findings.
