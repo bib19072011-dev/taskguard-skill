@@ -183,6 +183,7 @@ TASKGUARD is an instruction-based skill. It guides an AI agent's review and repa
 
 ```text
 taskguard-skill/
+├── LICENSE                           # MIT license
 ├── SKILL.md                         # Generated copy of the canonical skill
 ├── taskguard/
 │   ├── SKILL.md                     # Canonical Agent Skill
@@ -208,6 +209,10 @@ Edit only `taskguard/SKILL.md`, then run `python scripts/sync_skill.py` to updat
 ## Contributing
 
 Suggestions, reproducible issues, and improvements are welcome through GitHub Issues and Pull Requests. Read [CONTRIBUTING.md](CONTRIBUTING.md) before submitting changes. Include the relevant scenario and evidence, and keep changes aligned with the project's strict scope-control principle.
+
+## License
+
+TASKGUARD is distributed under the [MIT License](LICENSE). The copyright notice in the license identifies the repository's GitHub account handle as the rights-holder label; change it if a different name should appear.
 
 ## العربية
 
